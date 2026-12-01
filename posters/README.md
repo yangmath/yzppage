@@ -17,6 +17,7 @@
 | Multiplicity of positive solutions for critical generalized quasilinear Schrödinger equation with a parameter | `critical-quasilinear-schrodinger-parameter.png` |
 | Existence of normalized solutions to a class of fractional Choquard equations with potentials | `normalized-fractional-choquard-potentials.png` |
 | Infinitely many sign-changing solutions for the nonlinear fractional Schrödinger-Poisson system | `sign-changing-fractional-schrodinger-poisson.png` |
+| Critical fractional Schrödinger-Poisson equation with superlinear logarithmic perturbation | `critical-fractional-schrodinger-poisson-superlinear-logarithmic.png` |
 | Strict ground-level gaps on long-pendant generalized star graphs for nonlinear Dirac equations | `dirac-long-pendant-ground-level-gaps.png` |
 | A Sharp Mass Threshold for Fractional Choquard Equations with Lower Hardy-Littlewood-Sobolev and L^2-Critical Terms | `fractional-choquard-sharp-mass-threshold.png` |
 | Global Well-Posedness and Invariant Regions for a One-Dimensional RD-ARD Glioblastoma Model | `rd-ard-glioblastoma-global-well-posedness.png` |
