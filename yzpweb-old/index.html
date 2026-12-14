@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Zhipeng Yang</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="stylesheet.css" />
+  <link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet" />
+
+  <!-- 移动端增强样式（不改你原有 stylesheet.css，只做补充覆盖） -->
+  <style>
+    /* 顶部栏（移动端显示） */
+    .topbar{ display:none; }
+    #menu-btn{
+      display:none;border:0;background:transparent;font-size:22px;line-height:1;padding:8px 10px;cursor:pointer;
+    }
+    .site-title{ font-weight:700; }
+
+    /* 访客统计区（不影响外部样式） */
+    .site-stats{
+      margin-top: 24px; padding: 12px 16px; border-top: 1px solid #e5e5e5;
+      color: #555; font-size: 14px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .site-stats .sep{ opacity: .6; }
+
+    /* 让小国旗更大（桌面放大，移动端稍小） */
+    .flagcounter img{
+      display:block;
+      height:100px;
+      image-rendering: -webkit-optimize-contrast;
+      image-rendering: crisp-edges;
+      image-rendering: pixelated;
+    }
+    @media (max-width: 480px){
+      .flagcounter img{ height:26px; }
+    }
+
+    /* 桌面端：保持你原布局 */
+    @media (min-width: 861px){
+      /* 保留原有 .sidebar/.main 行为 */
+    }
+
+    /* 移动端：侧栏抽屉、顶部栏 */
+    @media (max-width: 860px){
+      .topbar{
+        display:flex; align-items:center; gap:10px; position:fixed; inset:0 auto auto 0;
+        width:100%; height:56px; padding:0 12px; background:#fff; border-bottom:1px solid #e5e5e5; z-index:1100;
+      }
+      #menu-btn{ display:inline-flex; }
+
+      #sidebar{
+        position:fixed !important; top:0; left:0; height:100vh; width:260px;
+        transform: translateX(-100%); transition: transform .25s ease; z-index:1000; background:#fff;
+        box-shadow: 0 6px 24px rgba(0,0,0,.12);
+      }
+      #sidebar.open{ transform: translateX(0); }
+
+      #backdrop{
+        position:fixed; inset:0; background: rgba(0,0,0,.35); display:none; z-index:900;
+      }
+      #backdrop.show{ display:block; }
+
+      .main{ margin-left: 0 !important; padding-top: 64px; }
+
+      .sidebar a.navlink li{ padding-left: 18px !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 顶部栏（移动端可见） -->
+  <header class="topbar" aria-label="Mobile Header">
+    <button id="menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">☰</button>
+    <span class="site-title">Zhipeng Yang</span>
+  </header>
+
+  <!-- 半透明遮罩（移动端抽屉用） -->
+  <div id="backdrop" aria-hidden="true"></div>
+
+  <!-- 侧边栏 -->
+  <nav id="sidebar" class="sidebar" aria-label="Sidebar">
+    <div class="header">
+      <h1>Zhipeng Yang</h1>
+      <p>Associate Professor</p>
+     <div id="mugshot" role="img" aria-label="Portrait">
+  <picture>
+      <img
+      src="yang.jpeg?v=1"
+      alt="mugshot"
+      loading="eager"
+      width="200"
+      height="200"
+      onerror="this.onerror=null; this.src='photo.png?v=1';"
+    />
+  </picture>
+</div>
+
+    </div>
+
+    <ul>
+      <a href="#about" class="navlink"><li class="selected">About</li></a>
+      <a href="#research" class="navlink"><li>Research</li></a>
+      <a href="#activities" class="navlink"><li>Activities</li></a>
+      <a href="#teaching" class="navlink"><li>Teaching</li></a>
+      <a href="#apde-seminar" class="navlink"><li>APDE Seminar</li></a>
+      <a href="https://ynnumath.com/" class="navlink outbound" target="_blank" rel="noopener noreferrer">
+        <li>Conferences ↗</li>
+      </a>
+    </ul>
+  </nav>
+
+  <!-- 主内容 -->
+  <div class="main">
+    <section id="about" class="active">
+      <h2>About</h2>
+      <p>
+        I am an Associate Professor of
+        <a href="https://math.ynnu.edu.cn/" target="_blank" rel="noopener noreferrer">Department of Mathematics</a>
+        at <a href="https://www.ynnu.edu.cn/" target="_blank" rel="noopener noreferrer">Yunnan Normal University</a>.
+        And I am also a visiting Professor in the research group
+        <a href="https://analysis-pde.org/" target="_blank" rel="noopener noreferrer">Ghent Analysis &amp; PDE Center</a>
+        at Ghent University headed by Prof. <a href="https://ruzhansky.org/" target="_blank" rel="noopener noreferrer">Michael Ruzhansky</a>.
+      </p>
+      <p>
+        I completed my Ph.D. in 2022 from
+        <a href="https://www.uni-goettingen.de/en/20693.html" target="_blank" rel="noopener noreferrer">Mathematisches Institut</a>
+        at <a href="https://www.uni-goettingen.de/en/" target="_blank" rel="noopener noreferrer">University of Göttingen</a>,
+        under the supervision of Professor
+        <a href="https://www.uni-math.gwdg.de/iwitt/" target="_blank" rel="noopener noreferrer">Ingo Witt</a>.
+      </p>
+      <p class="cv-note">
+        You can find my detailed CV
+        <a href="/ZhipengCV.pdf" target="_blank" rel="noopener noreferrer">here</a>.
+      </p>
+
+      <p><strong class="label">Research interests:</strong></p>
+      <ul>
+        <li>Geometric Variational Problems</li>
+        <li>Harmonic Analysis</li>
+        <li>Noncommutative Analysis</li>
+      </ul>
+
+      <p><strong class="label">Address:</strong></p>
+      <ul>
+        <li>
+          Department of Mathematics: Analysis, Logic and Discrete Mathematics, Ghent University<br />
+          S8 Building, 9000 Ghent, Belgium.
+        </li>
+        <li>
+          Department of Mathematics, Yunnan Normal University<br />
+          Wuzhi Building, 650500 Kunming, China.
+        </li>
+      </ul>
+
+      <p><strong class="label">Email:</strong> zhipengyangmath[AT]gmail.com / yangzhipeng326[AT]163.com</p>
+
+      <h3>Photos</h3>
+      <div class="photo-frame" id="about-photo-frame">
+        <button class="pf-nav pf-prev" aria-label="Previous photo">‹</button>
+        <button class="pf-nav pf-next" aria-label="Next photo">›</button>
+        <div class="pf-viewport" id="about-gallery" tabindex="0" aria-label="About photos carousel">
+          <figure class="pf-slide">
+            <img src="P1.jpg" alt="YNNU campus" loading="lazy">
+            <figcaption>Seasonal School 2025 at UGent</figcaption>
+          </figure>
+        </div>
+        <div class="pf-dots" id="about-dots" aria-label="Slides navigation"></div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Research</h2>
+
+      <!-- Scoped styles for Research -->
+      <style>
+        #research { --lh: 1.75; }
+        #research p, #research li {
+          line-height: var(--lh); text-align: justify; text-justify: inter-word; hyphens: auto;
+        }
+        #research .intro { font-size: 1.12em; line-height: calc(var(--lh) + .05); margin: .6rem 0 1.1rem; }
+        #research h3 { margin: 1.2rem 0 .6rem; }
+        #research ul { margin: .2rem 0 1.2rem 1.2rem; }
+        #research li { margin: 0 0 .7rem; }
+        #research .paper-resources { display: inline-flex; gap: .5em; margin-left: .4em; white-space: nowrap; font-size: .9em; }
+        #research .paper-resources a { display: inline-block; }
+        @media (max-width: 600px) {
+          #research .intro { font-size: 1.15em; }
+          #research ul { margin-left: 1rem; }
+        }
+      </style>
+
+      <p class="intro">
+        I am working in the field of research related to Analysis of Partial Differential Equations. 
+        Since my master’s studies, I have focused on Nonlinear Functional Analysis and PDEs, especially elliptic problems with nonlocal (fractional) operators. 
+        During my PhD, I studied Harmonic Analysis on two-step nilpotent Lie groups, most notably the Heisenberg group. 
+        My current interests include stability (quantitative) properties of functional inequalities on the Heisenberg group and Hyperbolic space, 
+        as well as noncommutative PDEs arising in Quantum Spaces.
+      </p>
+
+      <h3>Projects</h3>
+      <ul>
+        <li>2026.08—2026.12，国家自然科学基金: 国际(地区)合作与交流项目（12611541140），PI</li>
+        <li>2026.06—2029.05，云南省应用基础研究计划面上项目: 一类带有 Hartree 项 Kirchhoff 方程解的存在性及相关问题研究（202601AT070048），¥100,000，Co-PI</li>
+        <li>2026.01—2029.12，国家自然科学基金地区项目: 一类椭圆方程自由边界问题解的唯一性和单调性及相关问题研究（12561020），¥280,000，Co-PI</li>
+        <li>2024.03—2027.02，云南省应用基础研究计划面上项目: 齐次群上的积分不等式及其应用（202401AU070123），¥100,000，PI</li>
+        <li>2024.01—2028.12，兴滇英才支持计划——青年专项，¥400,000，PI</li>
+        <li>2024.01—2026.12，国家自然科学基金青年项目:二步分层李群上的 Hardy 不等式及相关问题研究（12301145），¥300,000，PI</li>
+        <li>2023.06—2026.06，云南省应用基础研究计划青年项目:一类非局部椭圆型方程组解的存在性和渐近行为研究（202301AU070144），¥50,000，PI</li>
+        <li>2023.03—2025.02，云南省教育厅科学研究项目: 带有 Kirchhoff 项的椭圆型方程组的极小能量解（2023J0199），¥20,000，PI</li>
+        <li>2023.01—2026.12，国家自然科学基金地区项目: 两类强不定变分问题解的存在性及相关问题研究（12261107），¥280,000，Co-PI</li>
+        <li>2022.06—2027.05，云南师范大学——联大学者，¥300,000，PI</li>
+        <li>2018.01—2021.12，国家自然科学基金面上项目: 非局部椭圆型方程（组）解的多重性及性态研究（11771385），¥480,000，Co-PI</li>
+      </ul>
+
+      <h3>Books</h3>
+      <ul>
+        <li>
+          杨志鹏，
+          <a href="https://item.jd.com/14244682.html" target="_blank" rel="noopener noreferrer">二部幂零李群上的调和分析（英文版）</a>，
+          中国科学技术大学出版社，2023.
+        </li>
+        <li>
+          杨志鹏、王洪杰、赵健巍，
+          <a href="https://item.jd.com/14822248.html" target="_blank" rel="noopener noreferrer">高等数学简明教程</a>，
+          哈尔滨工业大学出版社，2024.
+        </li>
+        <li>
+          杨志鹏、陈绍雄，
+          <a href=" " target="_blank" rel="noopener noreferrer">线性泛函分析（英文版）</a>，
+          中国科学技术大学出版社，2026.
+        </li>
+      </ul>
+
+
+
+<h3>Published Papers</h3>
+<ol>
+  <!-- Accepted papers -->
+  <li><u>
+    Luo, Jiao; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href=" " target="_blank" rel="noopener noreferrer">
+     Existence and concentration of multiple solutions for the fractional logarithmic Schrödinger-Poisson system via the penalization method
+    </a>.”
+    <em> to appear in J. Nonlinear Var. Anal. </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-logarithmic-schrodinger-poisson.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and concentration of multiple solutions for the fractional logarithmic Schrödinger-Poisson system via the penalization method">[PDF]</a> <a href="posters/fractional-logarithmic-schrodinger-poisson.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and concentration of multiple solutions for the fractional logarithmic Schrödinger-Poisson system via the penalization method">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Jevnikar, Aleks; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1142/S0219199726500793" target="_blank" rel="noopener noreferrer">
+     Isolated Singularities for Fractional Hartree Equations
+    </a>.”
+    <em> to appear in Commun. Contemp. Math. </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/isolated-singularities-fractional-hartree.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Isolated Singularities for Fractional Hartree Equations">[PDF]</a> <a href="posters/isolated-singularities-fractional-hartree.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Isolated Singularities for Fractional Hartree Equations">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Tan, Hao; Yan, Zetian; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href=" " target="_blank" rel="noopener noreferrer">
+      Sharp fractional Sobolev embeddings on closed manifolds
+    </a>.”
+    <em> to appear in Sci. China Math. </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/sharp-fractional-sobolev-closed-manifolds.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Sharp fractional Sobolev embeddings on closed manifolds">[PDF]</a> <a href="posters/sharp-fractional-sobolev-closed-manifolds.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Sharp fractional Sobolev embeddings on closed manifolds">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Yu, Yuanyang.
+    “<a class="paper-link" href=" " target="_blank" rel="noopener noreferrer">
+      Critical fractional Kirchhoff problems: Uniqueness and Nondegeneracy
+    </a>.”
+    <em> to appear in Chinese Ann. Math. Ser. B </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-fractional-kirchhoff-uniqueness.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Critical fractional Kirchhoff problems: Uniqueness and Nondegeneracy">[PDF]</a> <a href="posters/critical-fractional-kirchhoff-uniqueness.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Critical fractional Kirchhoff problems: Uniqueness and Nondegeneracy">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href=" " target="_blank" rel="noopener noreferrer">
+      Multiplicity of  positive solutions for critical  generalized  quasilinear Schrödinger equation with a parameter
+    </a>.”
+    <em> to appear in J. Partial Differ. Equations </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-quasilinear-schrodinger-parameter.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity of positive solutions for critical generalized quasilinear Schrödinger equation with a parameter">[PDF]</a> <a href="posters/critical-quasilinear-schrodinger-parameter.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity of positive solutions for critical generalized quasilinear Schrödinger equation with a parameter">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>; Zhang, Jianjun.
+    “<a class="paper-link" href=" " target="_blank" rel="noopener noreferrer">
+      Existence of normalized solutions to a class of fractional Choquard equations with potentials
+    </a>.”
+    <em> to appear in Acta Math. Sci. Ser. B (Engl. Ed.) </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/normalized-fractional-choquard-potentials.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence of normalized solutions to a class of fractional Choquard equations with potentials">[PDF]</a> <a href="posters/normalized-fractional-choquard-potentials.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence of normalized solutions to a class of fractional Choquard equations with potentials">[Poster]</a></span>
+  </li>
+
+  <li><u> 
+    Gu, Guangze; Mu, Changyang; <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://www.tandfonline.com/eprint/F7WFUNJRHU4C4Z3BKNYK/full?target=10.1080/17476933.2026.2709445  ">
+      Infinitely many sign-changing solutions for the nonlinear fractional Schrödinger-Poisson system
+    </a>.” 
+    <em> to appear in Complex Var. Elliptic Equ.  </em> 
+  </u>
+    <span class="paper-resources"><a href="pdf/sign-changing-fractional-schrodinger-poisson.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Infinitely many sign-changing solutions for the nonlinear fractional Schrödinger-Poisson system">[PDF]</a> <a href="posters/sign-changing-fractional-schrodinger-poisson.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Infinitely many sign-changing solutions for the nonlinear fractional Schrödinger-Poisson system">[Poster]</a></span>
+  </li>
+
+  <!-- 2027 -->
+  <li><u>
+    Wang, Hongjie; <strong>Yang, Zhipeng</strong>; Zeng, Anbiao.
+    “<a class="paper-link" href="https://doi.org/10.1016/j.amc.2026.130433" target="_blank" rel="noopener noreferrer">
+      Critical fractional Schrödinger-Poisson equation with superlinear logarithmic perturbation
+    </a>.”
+    <em>Appl. Math. Comput.</em> 538 (2027), Paper No. 130433.
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-fractional-schrodinger-poisson-superlinear-logarithmic.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Critical fractional Schrödinger-Poisson equation with superlinear logarithmic perturbation">[PDF]</a> <a href="posters/critical-fractional-schrodinger-poisson-superlinear-logarithmic.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Critical fractional Schrödinger-Poisson equation with superlinear logarithmic perturbation">[Poster]</a></span>
+  </li>
+
+  <!-- 2026 -->
+
+
+ 
+  <li><u>
+   <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1515/anona-2025-0201" target="_blank" rel="noopener noreferrer">
+     Strict ground-level gaps on long-pendant generalized star graphs for nonlinear Dirac equations
+    </a>.”
+    <em> Adv. Nonlinear Anal. </em> 15（2026）, no. 1, Paper No. 20250201.
+  </u>
+    <span class="paper-resources"><a href="pdf/dirac-long-pendant-ground-level-gaps.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Strict ground-level gaps on long-pendant generalized star graphs for nonlinear Dirac equations">[PDF]</a> <a href="posters/dirac-long-pendant-ground-level-gaps.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Strict ground-level gaps on long-pendant generalized star graphs for nonlinear Dirac equations">[Poster]</a></span>
+  </li>
+
+
+  
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1007/s00009-026-03204-1" target="_blank" rel="noopener noreferrer">
+      A Sharp Mass Threshold for Fractional Choquard Equations with Lower Hardy-Littlewood-Sobolev and L^2-Critical Terms
+    </a>.”
+    <em>Mediterr. J. Math.</em> 23 (2026), no. 7, Paper No. 213.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-choquard-sharp-mass-threshold.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: A Sharp Mass Threshold for Fractional Choquard Equations with Lower Hardy-Littlewood-Sobolev and L^2-Critical Terms">[PDF]</a> <a href="posters/fractional-choquard-sharp-mass-threshold.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: A Sharp Mass Threshold for Fractional Choquard Equations with Lower Hardy-Littlewood-Sobolev and L^2-Critical Terms">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhan, Zhenyu.
+    “<a class="paper-link" href="https://ejde.math.txstate.edu/Volumes/2026/68/abstr.html" target="_blank" rel="noopener noreferrer">
+      Global Well-Posedness and Invariant Regions for a One-Dimensional RD-ARD Glioblastoma Model
+    </a>.”
+    <em> Electron. J. Differential Equations </em> Vol. 2026 (2026), No. 68, pp. 1-29.
+  </u>
+    <span class="paper-resources"><a href="pdf/rd-ard-glioblastoma-global-well-posedness.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Global Well-Posedness and Invariant Regions for a One-Dimensional RD-ARD Glioblastoma Model">[PDF]</a> <a href="posters/rd-ard-glioblastoma-global-well-posedness.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Global Well-Posedness and Invariant Regions for a One-Dimensional RD-ARD Glioblastoma Model">[Poster]</a></span>
+  </li>
+  
+<li><u>
+    Chen, Shaoxiong; <strong>Yang, Zhipeng</strong>; Zhang, Xi.
+    “<a class="paper-link" href="https://doi.org/10.1515/dema-2025-0288 " target="_blank" rel="noopener noreferrer">
+      Normalized solutions for a class of fractional Choquard equations with mixed nonlinearities
+    </a>.”
+    <em> Demonstr. Math. </em> 59 (2026), no. 1: 20250288. 
+  </u>
+    <span class="paper-resources"><a href="pdf/normalized-fractional-choquard-mixed-nonlinearities.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Normalized solutions for a class of fractional Choquard equations with mixed nonlinearities">[PDF]</a> <a href="posters/normalized-fractional-choquard-mixed-nonlinearities.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Normalized solutions for a class of fractional Choquard equations with mixed nonlinearities">[Poster]</a></span>
+  </li>
+  
+ <li><u> 
+    Xing, Huichao; <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href=" https://doi.org/10.1111/sapm.70273">
+      Local well-posedness for nonlinear Dirac equation on N-star metric graphs
+    </a>.” 
+    <em> Stud. Appl. Math.  </em> 157 (2026), no. 2: e70273. 
+  </u>
+    <span class="paper-resources"><a href="pdf/dirac-n-star-local-well-posedness.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Local well-posedness for nonlinear Dirac equation on N-star metric graphs">[PDF]</a> <a href="posters/dirac-n-star-local-well-posedness.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Local well-posedness for nonlinear Dirac equation on N-star metric graphs">[Poster]</a></span>
+  </li> 
+  
+ <li><u>
+    Cai, Ying; Gu, Guangze and <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.4208/ata.OA-2025-0002">
+     Multiplicity of Solutions for an Integro-Differential Equation with Trudinger-Moser Subcritical or Critical Nonlinearities
+    </a>.” 
+    <em> Anal. Theory Appl.  </em> 42 (2026), no.2, 140-156.
+  </u>
+    <span class="paper-resources"><a href="pdf/integro-differential-trudinger-moser.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity of Solutions for an Integro-Differential Equation with Trudinger-Moser Subcritical or Critical Nonlinearities">[PDF]</a> <a href="posters/integro-differential-trudinger-moser.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity of Solutions for an Integro-Differential Equation with Trudinger-Moser Subcritical or Critical Nonlinearities">[Poster]</a></span>
+  </li> 
+  
+  
+  <li><u>
+    Chen, Shaoxiong; Hajaiej, Hichem; Yang, Min and <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.1007/s11868-026-00802-1">
+      Existence of positive and sign-changing solutions for a Choquard equation involving mixed local and nonlocal operators
+    </a>.” 
+    <em> J. Pseudo-Differ. Oper. Appl.   </em> 49 (2026), no. 3, Article: 49. 
+  </u>
+    <span class="paper-resources"><a href="pdf/choquard-mixed-local-nonlocal-operators.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence of positive and sign-changing solutions for a Choquard equation involving mixed local and nonlocal operators">[PDF]</a> <a href="posters/choquard-mixed-local-nonlocal-operators.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence of positive and sign-changing solutions for a Choquard equation involving mixed local and nonlocal operators">[Poster]</a></span>
+  </li> 
+
+  <li><u> 
+    Xing, Huichao; <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.1007/s00033-026-02815-8">
+      Low-regularity well-posedness for a mixed-sign quadratic Dirac equation on N-star metric graphs
+    </a>.” 
+    <em> Z. Angew. Math. Phys.  </em> 77 (2026), no. 162, 1-19. 
+  </u>
+    <span class="paper-resources"><a href="pdf/quadratic-dirac-n-star-low-regularity.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Low-regularity well-posedness for a mixed-sign quadratic Dirac equation on N-star metric graphs">[PDF]</a> <a href="posters/quadratic-dirac-n-star-low-regularity.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Low-regularity well-posedness for a mixed-sign quadratic Dirac equation on N-star metric graphs">[Poster]</a></span>
+  </li> 
+  
+  <li><u> 
+    <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.4208/jpde.v39.n1.4">
+      Spectral Properties of the Sub-Laplacian on 2-Step Stratified Lie Groups Without the Moore-Wolf Condition
+    </a>.” 
+    <em> J. Partial Differ. Equations </em> 39 (2026), no. 1, 70-90. 
+  </u>
+    <span class="paper-resources"><a href="pdf/sub-laplacian-two-step-spectral-properties.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Spectral Properties of the Sub-Laplacian on 2-Step Stratified Lie Groups Without the Moore-Wolf Condition">[PDF]</a> <a href="posters/sub-laplacian-two-step-spectral-properties.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Spectral Properties of the Sub-Laplacian on 2-Step Stratified Lie Groups Without the Moore-Wolf Condition">[Poster]</a></span>
+  </li> 
+  
+  <li><u> 
+    Gu, Guangze; Li, Ziwei; Wei, Guoyan; <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.57262/die039-0304-183">
+      Ground states for a class of generalized fractional Kirchhoff-type problem
+    </a>.” 
+    <em> Differ. Integral Equ. </em> 39 (2026), no. 3-4, 183–204. 
+  </u>
+    <span class="paper-resources"><a href="pdf/generalized-fractional-kirchhoff-ground-states.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Ground states for a class of generalized fractional Kirchhoff-type problem">[PDF]</a> <a href="posters/generalized-fractional-kirchhoff-ground-states.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Ground states for a class of generalized fractional Kirchhoff-type problem">[Poster]</a></span>
+  </li> 
+  
+  <!-- 2025 -->
+  <li><u> 
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.1515/dema-2025-0164">
+      Multiplicity and concentration behavior of solutions for the generalized quasilinear Schrödinger equation with critical growth
+    </a>.” 
+    <em> Demonstr. Math.</em> 58 (2025), no. 1, Paper No. 20250164. 
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-quasilinear-schrodinger-concentration.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity and concentration behavior of solutions for the generalized quasilinear Schrödinger equation with critical growth">[PDF]</a> <a href="posters/critical-quasilinear-schrodinger-concentration.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity and concentration behavior of solutions for the generalized quasilinear Schrödinger equation with critical growth">[Poster]</a></span>
+  </li> 
+
+  <li><u> 
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>. 
+    “<a class="paper-link" href="https://doi.org/10.1007/s10473-025-0512-0">
+      Multiple positive solutions for the generalized quasilinear Schrödinger equation in RN
+    </a>.” 
+    <em> Acta Math. Sci. Ser. B (Engl. Ed.)</em> 45 (2025), no. 5, 2010–2028. 
+  </u>
+    <span class="paper-resources"><a href="pdf/quasilinear-schrodinger-multiple-positive-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiple positive solutions for the generalized quasilinear Schrödinger equation in RN">[PDF]</a> <a href="posters/quasilinear-schrodinger-multiple-positive-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiple positive solutions for the generalized quasilinear Schrödinger equation in RN">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Luo, Jiao; <strong>Yang, Zhipeng</strong>; Zeng, Anbiao; Zhu, Ling.
+    “<a class="paper-link" href="https://ems.press/journals/zaa/articles/14298477" target="_blank" rel="noopener noreferrer">
+      Fractional Schrödinger–Poisson system involving concave and convex nonlinearities
+    </a>.”
+    <em>Z. Anal. Anwend.</em> 44 (2025), no. 1–2, 235–250.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-concave-convex.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Fractional Schrödinger–Poisson system involving concave and convex nonlinearities">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-concave-convex.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Fractional Schrödinger–Poisson system involving concave and convex nonlinearities">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>; Zhang, Jianjun.
+    “<a class="paper-link" href="https://doi.org/10.1007/s00030-025-01097-9" target="_blank" rel="noopener noreferrer">
+      On the existence of multiple normalized solutions for a class of fractional Choquard equations with mixed nonlinearities
+    </a>.”
+    <em>NoDEA Nonlinear Differential Equations Appl.</em> 32 (2025), no. 5, Paper No. 83, 26 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-choquard-mixed-multiple-normalized-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: On the existence of multiple normalized solutions for a class of fractional Choquard equations with mixed nonlinearities">[PDF]</a> <a href="posters/fractional-choquard-mixed-multiple-normalized-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: On the existence of multiple normalized solutions for a class of fractional Choquard equations with mixed nonlinearities">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1002/mma.10334" target="_blank" rel="noopener noreferrer">
+      Concentration of ground state solutions for critical generalized quasilinear equation with steep potential well
+    </a>.”
+    <em>Math. Methods Appl. Sci.</em> 48 (2025), no. 1, 397–416.
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-quasilinear-steep-potential-well.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Concentration of ground state solutions for critical generalized quasilinear equation with steep potential well">[PDF]</a> <a href="posters/critical-quasilinear-steep-potential-well.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Concentration of ground state solutions for critical generalized quasilinear equation with steep potential well">[Poster]</a></span>
+  </li>
+
+  <!-- 2024 -->
+  <li><u>
+    Li, Quanqing; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://www.aimspress.com/article/doi/10.3934/era.2024316" target="_blank" rel="noopener noreferrer">
+      Existence of normalized solutions for a Sobolev supercritical Schrödinger equation
+    </a>.”
+    <em>Electron. Res. Arch.</em> 32 (2024), no. 12, 6761–6771.
+  </u>
+    <span class="paper-resources"><a href="pdf/sobolev-supercritical-schrodinger-normalized-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence of normalized solutions for a Sobolev supercritical Schrödinger equation">[PDF]</a> <a href="posters/sobolev-supercritical-schrodinger-normalized-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence of normalized solutions for a Sobolev supercritical Schrödinger equation">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1515/dema-2023-0152" target="_blank" rel="noopener noreferrer">
+      The existence of multiple solutions for a class of upper critical Choquard equation in a bounded domain
+    </a>.”
+    <em>Demonstr. Math.</em> 57 (2024), no. 1, Paper No. 20230152.
+  </u>
+    <span class="paper-resources"><a href="pdf/upper-critical-choquard-bounded-domain.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: The existence of multiple solutions for a class of upper critical Choquard equation in a bounded domain">[PDF]</a> <a href="posters/upper-critical-choquard-bounded-domain.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: The existence of multiple solutions for a class of upper critical Choquard equation in a bounded domain">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Mu, Changyang; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.3390/fractalfract8020113" target="_blank" rel="noopener noreferrer">
+      Existence of ground state solutions for a class of non-autonomous fractional Kirchhoff equations
+    </a>.”
+    <em>Fractal and Fractional</em> 8 (2024), no. 2, 113.
+  </u>
+    <span class="paper-resources"><a href="pdf/non-autonomous-fractional-kirchhoff-ground-states.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence of ground state solutions for a class of non-autonomous fractional Kirchhoff equations">[PDF]</a> <a href="posters/non-autonomous-fractional-kirchhoff-ground-states.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence of ground state solutions for a class of non-autonomous fractional Kirchhoff equations">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.23952/jnva.8.2024.2.03" target="_blank" rel="noopener noreferrer">
+      Existence of multi-bump solutions for a nonlinear Kirchhoff equation
+    </a>.”
+    <em>J. Nonlinear Var. Anal.</em> 8 (2024), 233–248.
+  </u>
+    <span class="paper-resources"><a href="pdf/nonlinear-kirchhoff-multi-bump-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence of multi-bump solutions for a nonlinear Kirchhoff equation">[PDF]</a> <a href="posters/nonlinear-kirchhoff-multi-bump-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence of multi-bump solutions for a nonlinear Kirchhoff equation">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Mu, Changyang; <strong>Yang, Zhipeng</strong>; Zhang, Wei.
+    “<a class="paper-link" href="https://doi.org/10.1515/ans-2023-0147" target="_blank" rel="noopener noreferrer">
+      Existence and concentration of solutions for a fractional Schrödinger–Poisson system with discontinuous nonlinearity
+    </a>.”
+    <em>Adv. Nonlinear Stud.</em> 24 (2024), no. 4, 992–1011.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-discontinuous-nonlinearity.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and concentration of solutions for a fractional Schrödinger–Poisson system with discontinuous nonlinearity">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-discontinuous-nonlinearity.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and concentration of solutions for a fractional Schrödinger–Poisson system with discontinuous nonlinearity">[Poster]</a></span>
+  </li>
+ 
+  <!-- 2023 -->
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhai, Hao; Zhao, Fukun.
+    “<a class="paper-link" href="https://doi.org/10.1016/j.aml.2023.108596" target="_blank" rel="noopener noreferrer">
+      On the fractional Kirchhoff equation with critical Sobolev exponent
+    </a>.”
+    <em>Appl. Math. Lett.</em> 141 (2023), Paper No. 108596, 8 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-kirchhoff-critical-sobolev.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: On the fractional Kirchhoff equation with critical Sobolev exponent">[PDF]</a> <a href="posters/fractional-kirchhoff-critical-sobolev.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: On the fractional Kirchhoff equation with critical Sobolev exponent">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Mu, Changyang; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1007/s12346-023-00756-5" target="_blank" rel="noopener noreferrer">
+      Existence and multiplicity of solutions for a fractional Schrödinger–Poisson system with subcritical or critical growth
+    </a>.”
+    <em>Qual. Theory Dyn. Syst.</em> 22 (2023), no. 2, Paper No. 63, 39 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-subcritical-critical.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and multiplicity of solutions for a fractional Schrödinger–Poisson system with subcritical or critical growth">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-subcritical-critical.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and multiplicity of solutions for a fractional Schrödinger–Poisson system with subcritical or critical growth">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="http://actams.apm.ac.cn/sxwlxbA/article/2023/1003-3998/1003-3998-43-3-795.shtml" target="_blank" rel="noopener noreferrer">
+      Critical Fujita exponent and blow-up results for the Rockland heat equation
+    </a>.”
+    <em>Acta Math. Sci. Ser. A (Chinese Ed.)</em> 43 (2023), no. 3, 795–807.
+  </u>
+    <span class="paper-resources"><a href="pdf/rockland-heat-critical-fujita-blow-up.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Critical Fujita exponent and blow-up results for the Rockland heat equation">[PDF]</a> <a href="posters/rockland-heat-critical-fujita-blow-up.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Critical Fujita exponent and blow-up results for the Rockland heat equation">[Poster]</a></span>
+  </li>
+
+  <!-- 2022 -->
+  <li><u>
+    Gu, Guangze; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://projecteuclid.org/journals/differential-and-integral-equations/volume-35/issue-1_2f_2/Positive-eigenfunctions-of-a-class-of-fractional-Schr%C3%B6dinger-operator-with/die035-0102-123.short" target="_blank" rel="noopener noreferrer">
+      Positive eigenfunctions of a class of fractional Schrödinger operator with a potential well
+    </a>.”
+    <em>Differential Integral Equations</em> 35 (2022), no. 1–2, 123–150.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-positive-eigenfunctions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Positive eigenfunctions of a class of fractional Schrödinger operator with a potential well">[PDF]</a> <a href="posters/fractional-schrodinger-positive-eigenfunctions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Positive eigenfunctions of a class of fractional Schrödinger operator with a potential well">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1007/s12220-022-00880-9" target="_blank" rel="noopener noreferrer">
+      Non-degeneracy of positive solutions for fractional Kirchhoff problems: high dimensional cases
+    </a>.”
+    <em>J. Geom. Anal.</em> 32 (2022), no. 4, Paper No. 139, 24 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-kirchhoff-high-dimensional-nondegeneracy.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Non-degeneracy of positive solutions for fractional Kirchhoff problems: high dimensional cases">[PDF]</a> <a href="posters/fractional-kirchhoff-high-dimensional-nondegeneracy.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Non-degeneracy of positive solutions for fractional Kirchhoff problems: high dimensional cases">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1515/anona-2022-0234" target="_blank" rel="noopener noreferrer">
+      On the singularly perturbation fractional Kirchhoff equations: critical case
+    </a>.”
+    <em>Adv. Nonlinear Anal.</em> 11 (2022), no. 1, 1097–1116.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-kirchhoff-singular-perturbation-critical.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: On the singularly perturbation fractional Kirchhoff equations: critical case">[PDF]</a> <a href="posters/fractional-kirchhoff-singular-perturbation-critical.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: On the singularly perturbation fractional Kirchhoff equations: critical case">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhao, Fukun; Zhao, Shunneng.
+    “<a class="paper-link" href="https://doi.org/10.54330/afm.119450" target="_blank" rel="noopener noreferrer">
+      Existence and multiplicity of normalized solutions for a class of fractional Schrödinger–Poisson equations
+    </a>.”
+    <em>Ann. Fenn. Math.</em> 47 (2022), no. 2, 777–790.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-normalized-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and multiplicity of normalized solutions for a class of fractional Schrödinger–Poisson equations">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-normalized-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and multiplicity of normalized solutions for a class of fractional Schrödinger–Poisson equations">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1007/s12220-022-00976-2" target="_blank" rel="noopener noreferrer">
+      Existence and asymptotical behavior of multiple solutions for the critical Choquard equation
+    </a>.”
+    <em>J. Geom. Anal.</em> 32 (2022), no. 9, Paper No. 238, 34 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-choquard-multiple-solutions-asymptotics.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and asymptotical behavior of multiple solutions for the critical Choquard equation">[PDF]</a> <a href="posters/critical-choquard-multiple-solutions-asymptotics.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and asymptotical behavior of multiple solutions for the critical Choquard equation">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Yang, Xianyong; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1080/00036811.2021.1909722" target="_blank" rel="noopener noreferrer">
+      Infinitely many sign-changing solutions for nonlinear fractional Kirchhoff equations
+    </a>.”
+    <em>Appl. Anal.</em> 101 (2022), no. 16, 5850–5871.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-kirchhoff-sign-changing-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Infinitely many sign-changing solutions for nonlinear fractional Kirchhoff equations">[PDF]</a> <a href="posters/fractional-kirchhoff-sign-changing-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Infinitely many sign-changing solutions for nonlinear fractional Kirchhoff equations">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1007/s10114-022-2100-8" target="_blank" rel="noopener noreferrer">
+      A note on the heat kernel for the rescaled harmonic oscillator from two-step nilpotent Lie groups
+    </a>.”
+    <em>Acta Math. Sin. (Engl. Ser.)</em> 38 (2022), no. 9, 1597–1611.
+  </u>
+    <span class="paper-resources"><a href="pdf/rescaled-harmonic-oscillator-heat-kernel.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: A note on the heat kernel for the rescaled harmonic oscillator from two-step nilpotent Lie groups">[PDF]</a> <a href="posters/rescaled-harmonic-oscillator-heat-kernel.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: A note on the heat kernel for the rescaled harmonic oscillator from two-step nilpotent Lie groups">[Poster]</a></span>
+  </li>
+
+  <!-- 2021 -->
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhao, Fukun.
+    “<a class="paper-link" href="https://doi.org/10.1515/anona-2020-0151" target="_blank" rel="noopener noreferrer">
+      Multiplicity and concentration behaviour of solutions for a fractional Choquard equation with critical growth
+    </a>.”
+    <em>Adv. Nonlinear Anal.</em> 10 (2021), no. 1, 732–774.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-choquard-critical-concentration.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity and concentration behaviour of solutions for a fractional Choquard equation with critical growth">[PDF]</a> <a href="posters/fractional-choquard-critical-concentration.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity and concentration behaviour of solutions for a fractional Choquard equation with critical growth">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhang, Wei; Zhao, Fukun.
+    “<a class="paper-link" href="https://ejde.math.txstate.edu/Volumes/2021/14/yang.pdf" target="_blank" rel="noopener noreferrer">
+      Existence and concentration results for fractional Schrödinger–Poisson system via penalization method
+    </a>.”
+    <em>Electron. J. Differential Equations</em> 2021, Paper No. 14, 31 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-penalization.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and concentration results for fractional Schrödinger–Poisson system via penalization method">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-penalization.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and concentration results for fractional Schrödinger–Poisson system via penalization method">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1016/j.aml.2021.107386" target="_blank" rel="noopener noreferrer">
+      Fujita exponent and nonexistence result for the Rockland heat equation
+    </a>.”
+    <em>Appl. Math. Lett.</em> 121 (2021), Paper No. 107386, 6 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/rockland-heat-fujita-nonexistence.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Fujita exponent and nonexistence result for the Rockland heat equation">[PDF]</a> <a href="posters/rockland-heat-fujita-nonexistence.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Fujita exponent and nonexistence result for the Rockland heat equation">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Yu, Yuanyang.
+    “<a class="paper-link" href="https://doi.org/10.1007/s42985-021-00105-8" target="_blank" rel="noopener noreferrer">
+      Existence and concentration of solution for Schrödinger–Poisson system with local potential
+    </a>.”
+    <em>Partial Differ. Equ. Appl.</em> 2 (2021), no. 4, Paper No. 47, 22 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/schrodinger-poisson-local-potential.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and concentration of solution for Schrödinger–Poisson system with local potential">[PDF]</a> <a href="posters/schrodinger-poisson-local-potential.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and concentration of solution for Schrödinger–Poisson system with local potential">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Yongpeng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="http://actams.apm.ac.cn/sxwlxbA/article/2021/1003-3998/sxwlxb-41-6-1750.shtml" target="_blank" rel="noopener noreferrer">
+      Multiplicity of solutions for a class of critical Schrödinger–Poisson system with two parameters
+    </a>.”
+    <em>Acta Math. Sci. Ser. A (Chinese Ed.)</em> 41 (2021), no. 6, 1750–1767.
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-schrodinger-poisson-two-parameters.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity of solutions for a class of critical Schrödinger–Poisson system with two parameters">[PDF]</a> <a href="posters/critical-schrodinger-poisson-two-parameters.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity of solutions for a class of critical Schrödinger–Poisson system with two parameters">[Poster]</a></span>
+  </li>
+
+  <!-- 2020 -->
+  <li><u>
+    Chen, Shaoxiong; Li, Yue; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.1007/s13398-019-00768-4" target="_blank" rel="noopener noreferrer">
+      Multiplicity and concentration of nontrivial nonnegative solutions for a fractional Choquard equation with critical exponent
+    </a>.”
+    <em>Rev. R. Acad. Cienc. Exactas Fís. Nat. Ser. A Mat. (RACSAM)</em> 114 (2020), no. 1, Paper No. 33, 35 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-choquard-critical-nonnegative-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity and concentration of nontrivial nonnegative solutions for a fractional Choquard equation with critical exponent">[PDF]</a> <a href="posters/fractional-choquard-critical-nonnegative-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity and concentration of nontrivial nonnegative solutions for a fractional Choquard equation with critical exponent">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Jin, Tiankun; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://doi.org/10.4134/JKMS.j190156" target="_blank" rel="noopener noreferrer">
+      The fractional Schrödinger–Poisson systems with infinitely many solutions
+    </a>.”
+    <em>J. Korean Math. Soc.</em> 57 (2020), no. 2, 489–506.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-infinitely-many-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: The fractional Schrödinger–Poisson systems with infinitely many solutions">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-infinitely-many-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: The fractional Schrödinger–Poisson systems with infinitely many solutions">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Yu, Yuanyang.
+    “<a class="paper-link" href="https://doi.org/10.1007/s00013-020-01519-3" target="_blank" rel="noopener noreferrer">
+      Geometrically distinct solutions of nonlinear elliptic systems with periodic potentials
+    </a>.”
+    <em>Arch. Math. (Basel)</em> 115 (2020), no. 6, 703–716.
+  </u>
+    <span class="paper-resources"><a href="pdf/elliptic-systems-periodic-potentials.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Geometrically distinct solutions of nonlinear elliptic systems with periodic potentials">[PDF]</a> <a href="posters/elliptic-systems-periodic-potentials.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Geometrically distinct solutions of nonlinear elliptic systems with periodic potentials">[Poster]</a></span>
+  </li>
+
+  <!-- 2019 -->
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Yu, Yuanyang; Zhao, Fukun.
+    “<a class="paper-link" href="https://doi.org/10.1002/mana.201700398" target="_blank" rel="noopener noreferrer">
+      The concentration behavior of ground state solutions for a critical fractional Schrödinger–Poisson system
+    </a>.”
+    <em>Math. Nachr.</em> 292 (2019), no. 8, 1837–1868.
+  </u>
+    <span class="paper-resources"><a href="pdf/critical-fractional-schrodinger-poisson-ground-states.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: The concentration behavior of ground state solutions for a critical fractional Schrödinger–Poisson system">[PDF]</a> <a href="posters/critical-fractional-schrodinger-poisson-ground-states.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: The concentration behavior of ground state solutions for a critical fractional Schrödinger–Poisson system">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Yu, Yuanyang; Zhao, Fukun.
+    “<a class="paper-link" href="https://doi.org/10.1142/S021919971850027X" target="_blank" rel="noopener noreferrer">
+      Concentration behavior of ground state solutions for a fractional Schrödinger–Poisson system involving critical exponent
+    </a>.”
+    <em>Commun. Contemp. Math.</em> 21 (2019), no. 6, 1850027, 46 pp.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-poisson-critical-exponent.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Concentration behavior of ground state solutions for a fractional Schrödinger–Poisson system involving critical exponent">[PDF]</a> <a href="posters/fractional-schrodinger-poisson-critical-exponent.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Concentration behavior of ground state solutions for a fractional Schrödinger–Poisson system involving critical exponent">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Yang, Xianyong; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://www.aimspress.com/article/doi/10.3934/math.2018.2.299?viewType=HTML" target="_blank" rel="noopener noreferrer">
+      Existence of multiple non-trivial solutions for a nonlocal problem
+    </a>.”
+    <em>AIMS Math.</em> 4 (2019), no. 2, 299–307.
+  </u>
+    <span class="paper-resources"><a href="pdf/nonlocal-problem-multiple-nontrivial-solutions.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence of multiple non-trivial solutions for a nonlocal problem">[PDF]</a> <a href="posters/nonlocal-problem-multiple-nontrivial-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence of multiple non-trivial solutions for a nonlocal problem">[Poster]</a></span>
+  </li>
+
+  <!-- 2018 -->
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhao, Fukun.
+    “<a class="paper-link" href="https://doi.org/10.1016/j.aml.2017.08.004" target="_blank" rel="noopener noreferrer">
+      Three solutions for a fractional Schrödinger equation with vanishing potentials
+    </a>.”
+    <em>Appl. Math. Lett.</em> 76 (2018), 90–95.
+  </u>
+    <span class="paper-resources"><a href="pdf/fractional-schrodinger-vanishing-potentials.pdf" target="_blank" rel="noopener noreferrer" aria-label="PDF: Three solutions for a fractional Schrödinger equation with vanishing potentials">[PDF]</a> <a href="posters/fractional-schrodinger-vanishing-potentials.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Three solutions for a fractional Schrödinger equation with vanishing potentials">[Poster]</a></span>
+  </li>
+</ol>
+
+<h3>Preprints</h3>
+<ol>
+  <li><u>
+    Gu, Guangze; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2611.01013" target="_blank" rel="noopener noreferrer">
+      Ground state uniqueness and quantitative stability for the mass-critical Hartree equation
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2611.01013" target="_blank" rel="noopener noreferrer" aria-label="PDF: Ground state uniqueness and quantitative stability for the mass-critical Hartree equation">[PDF]</a> <a href="posters/mass-critical-hartree-uniqueness-stability.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Ground state uniqueness and quantitative stability for the mass-critical Hartree equation">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Jevnikar, Aleks; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2610.24684" target="_blank" rel="noopener noreferrer">
+      Symmetry and Monotonicity for Subcritical Fractional Hartree Equations with Singular Sets of Zero Capacity
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2610.24684" target="_blank" rel="noopener noreferrer" aria-label="PDF: Symmetry and Monotonicity for Subcritical Fractional Hartree Equations with Singular Sets of Zero Capacity">[PDF]</a> <a href="posters/subcritical-fractional-hartree-zero-capacity.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Symmetry and Monotonicity for Subcritical Fractional Hartree Equations with Singular Sets of Zero Capacity">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Wei, Juncheng; Yan, Zetian; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2610.15920" target="_blank" rel="noopener noreferrer">
+      Sharp stability for mixed bubbles on hyperbolic space
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2610.15920" target="_blank" rel="noopener noreferrer" aria-label="PDF: Sharp stability for mixed bubbles on hyperbolic space">[PDF]</a> <a href="posters/hyperbolic-mixed-bubbles-sharp-stability.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Sharp stability for mixed bubbles on hyperbolic space">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Han, Zhicheng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2610.08976" target="_blank" rel="noopener noreferrer">
+      A sharp spectral multiplier theorem on the Engel group
+    </a>.”
+    <em> Submitted. </em>
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2610.08976" target="_blank" rel="noopener noreferrer" aria-label="PDF: A sharp spectral multiplier theorem on the Engel group">[PDF]</a> <a href="posters/engel-spectral-multiplier.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: A sharp spectral multiplier theorem on the Engel group">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2609.30531" target="_blank" rel="noopener noreferrer">
+      Extremals and stability for the Folland-Stein inequality on H-type groups
+    </a>.”
+    <em> Submitted. </em>
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2609.30531" target="_blank" rel="noopener noreferrer" aria-label="PDF: Extremals and stability for the Folland-Stein inequality on H-type groups">[PDF]</a> <a href="posters/h-type-folland-stein-extremals-stability.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Extremals and stability for the Folland-Stein inequality on H-type groups">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Bauer, Wolfram; Han, Zhicheng; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2608.31070" target="_blank" rel="noopener noreferrer">
+      Sub-Laplacians on Compact Lie Groups: Heat Kernels, Distance, and Zeta Determinants
+    </a>.”
+    <em> Submitted. </em>
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2608.31070" target="_blank" rel="noopener noreferrer" aria-label="PDF: Sub-Laplacians on Compact Lie Groups: Heat Kernels, Distance, and Zeta Determinants">[PDF]</a> <a href="posters/compact-lie-groups-heat-kernels-zeta.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Sub-Laplacians on Compact Lie Groups: Heat Kernels, Distance, and Zeta Determinants">[Poster]</a></span>
+  </li>
+
+  <li><u>
+ Rana, Tapendu; Ruzhansky, Michael; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2608.19356" target="_blank" rel="noopener noreferrer">
+      Topological Effects on Bubbling in the Critical Dirichlet Problem on Hyperbolic Domains: <span style="white-space: nowrap;">3 ≤ <i>N</i> ≤ 5</span>
+    </a>.”
+    <em> Submitted. </em>
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2608.19356" target="_blank" rel="noopener noreferrer" aria-label="PDF: Topological Effects on Bubbling in the Critical Dirichlet Problem on Hyperbolic Domains: 3 ≤ N ≤ 5">[PDF]</a> <a href="posters/hyperbolic-domains-topological-bubbling.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Topological Effects on Bubbling in the Critical Dirichlet Problem on Hyperbolic Domains: 3 ≤ N ≤ 5">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Shaoxiong; Ghosh, Sekhar; Kumar, Vishvesh; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2606.30522" target="_blank" rel="noopener noreferrer">
+      A positive ground state for a planar Choquard equation with mixed diffusion and critical exponential growth
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2606.30522" target="_blank" rel="noopener noreferrer" aria-label="PDF: A positive ground state for a planar Choquard equation with mixed diffusion and critical exponential growth">[PDF]</a> <a href="posters/planar-choquard-mixed-diffusion-ground-state.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: A positive ground state for a planar Choquard equation with mixed diffusion and critical exponential growth">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Huang, Chen; <strong>Yang, Zhipeng</strong>; Zhou, Jiazheng.
+    “<a class="paper-link" href="https://arxiv.org/abs/2606.14444" target="_blank" rel="noopener noreferrer">
+      Infinitely many sign-changing solutions for logarithmic Schrödinger equations via an <i>L</i><sup><i>p</i></sup>-perturbation approach
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2606.14444" target="_blank" rel="noopener noreferrer" aria-label="PDF: Infinitely many sign-changing solutions for logarithmic Schrödinger equations via an L^p-perturbation approach">[PDF]</a> <a href="posters/logarithmic-schrodinger-sign-changing-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Infinitely many sign-changing solutions for logarithmic Schrödinger equations via an L^p-perturbation approach">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Yang, Fulin; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2605.25513" target="_blank" rel="noopener noreferrer">
+      Higher-Order Heat Estimates and Semilinear Heat Equations on the Noncommutative Torus
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2605.25513" target="_blank" rel="noopener noreferrer" aria-label="PDF: Higher-Order Heat Estimates and Semilinear Heat Equations on the Noncommutative Torus">[PDF]</a> <a href="posters/noncommutative-torus-higher-order-heat.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Higher-Order Heat Estimates and Semilinear Heat Equations on the Noncommutative Torus">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Ren, Zongxiong; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2604.18102" target="_blank" rel="noopener noreferrer">
+      Fractional Sobolev-type embedding on CR sphere and Heisenberg group
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2604.18102" target="_blank" rel="noopener noreferrer" aria-label="PDF: Fractional Sobolev-type embedding on CR sphere and Heisenberg group">[PDF]</a> <a href="posters/cr-sphere-heisenberg-fractional-sobolev.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Fractional Sobolev-type embedding on CR sphere and Heisenberg group">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Shaoxiong; Kumar, Vishvesh; <strong>Yang, Zhipeng</strong>; Zhang, Xi.
+    “<a class="paper-link" href="https://arxiv.org/abs/2604.12774" target="_blank" rel="noopener noreferrer">
+      Normalized solutions for a class of fractional Choquard equations with the HLS lower critical term and a nonlocal perturbation
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2604.12774" target="_blank" rel="noopener noreferrer" aria-label="PDF: Normalized solutions for a class of fractional Choquard equations with the HLS lower critical term and a nonlocal perturbation">[PDF]</a> <a href="posters/fractional-choquard-hls-nonlocal-perturbation.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Normalized solutions for a class of fractional Choquard equations with the HLS lower critical term and a nonlocal perturbation">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Luo, Jiao; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2604.04148" target="_blank" rel="noopener noreferrer">
+      Existence and Concentration of Multiple Positive Solutions for a Logarithmic Fractional Schrödinger–Poisson System
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2604.04148" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and Concentration of Multiple Positive Solutions for a Logarithmic Fractional Schrödinger–Poisson System">[PDF]</a> <a href="posters/logarithmic-fractional-schrodinger-poisson-positive-solutions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and Concentration of Multiple Positive Solutions for a Logarithmic Fractional Schrödinger–Poisson System">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Ren, Zongxiong; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2603.28469" target="_blank" rel="noopener noreferrer">
+      Improved Sobolev Inequalities on the Quaternionic Sphere
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2603.28469" target="_blank" rel="noopener noreferrer" aria-label="PDF: Improved Sobolev Inequalities on the Quaternionic Sphere">[PDF]</a> <a href="posters/quaternionic-sphere-sobolev.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Improved Sobolev Inequalities on the Quaternionic Sphere">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Tan, Hao; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2603.28451" target="_blank" rel="noopener noreferrer">
+      Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2603.28451" target="_blank" rel="noopener noreferrer" aria-label="PDF: Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions">[PDF]</a> <a href="posters/fractional-sobolev-isometric-group-actions.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhu, Ling.
+    “<a class="paper-link" href="https://arxiv.org/abs/2601.22603" target="_blank" rel="noopener noreferrer">
+      Spectral properties and bound states of the Dirac equation on periodic quantum graphs
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2601.22603" target="_blank" rel="noopener noreferrer" aria-label="PDF: Spectral properties and bound states of the Dirac equation on periodic quantum graphs">[PDF]</a> <a href="posters/periodic-quantum-graphs-dirac-spectral-properties.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Spectral properties and bound states of the Dirac equation on periodic quantum graphs">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Huang, Chen; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2601.12732" target="_blank" rel="noopener noreferrer">
+      On a class of logarithmic Schrödinger equations via perturbation method
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2601.12732" target="_blank" rel="noopener noreferrer" aria-label="PDF: On a class of logarithmic Schrödinger equations via perturbation method">[PDF]</a> <a href="posters/logarithmic-schrodinger-perturbation.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: On a class of logarithmic Schrödinger equations via perturbation method">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Chen, Shaoxiong; Yang, Min; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2601.03060" target="_blank" rel="noopener noreferrer">
+      Existence and concentration of ground state solutions for an exponentially critical Choquard equation involving mixed local-nonlocal operators
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2601.03060" target="_blank" rel="noopener noreferrer" aria-label="PDF: Existence and concentration of ground state solutions for an exponentially critical Choquard equation involving mixed local-nonlocal operators">[PDF]</a> <a href="posters/mixed-local-nonlocal-choquard-concentration.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Existence and concentration of ground state solutions for an exponentially critical Choquard equation involving mixed local-nonlocal operators">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Aikyn, Yergen; Chen, Yongpeng; Ruzhansky, Michael; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2512.00922" target="_blank" rel="noopener noreferrer">
+      Normalized Solutions and Semiclassical Concentration for Upper-Critical Fractional Choquard Equations
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2512.00922" target="_blank" rel="noopener noreferrer" aria-label="PDF: Normalized Solutions and Semiclassical Concentration for Upper-Critical Fractional Choquard Equations">[PDF]</a> <a href="posters/upper-critical-choquard-normalized-semiclassical.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Normalized Solutions and Semiclassical Concentration for Upper-Critical Fractional Choquard Equations">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Li, Ziwei; Ruzhansky, Michael; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2511.09285" target="_blank" rel="noopener noreferrer">
+      Multiplicity of bound states for a class of nonlinear Dirac equations on generalized star graphs with potentials
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2511.09285" target="_blank" rel="noopener noreferrer" aria-label="PDF: Multiplicity of bound states for a class of nonlinear Dirac equations on generalized star graphs with potentials">[PDF]</a> <a href="posters/dirac-generalized-star-potentials-bound-states.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Multiplicity of bound states for a class of nonlinear Dirac equations on generalized star graphs with potentials">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    Gu, Guangze; Ruzhansky, Michael; Wei, Guoyan; <strong>Yang, Zhipeng</strong>.
+    “<a class="paper-link" href="https://arxiv.org/abs/2510.20658" target="_blank" rel="noopener noreferrer">
+      Nonrelativistic limit of nonlinear Dirac ground states on noncompact quantum graphs
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2510.20658" target="_blank" rel="noopener noreferrer" aria-label="PDF: Nonrelativistic limit of nonlinear Dirac ground states on noncompact quantum graphs">[PDF]</a> <a href="posters/dirac-noncompact-graphs-nonrelativistic-limit.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Nonrelativistic limit of nonlinear Dirac ground states on noncompact quantum graphs">[Poster]</a></span>
+  </li>
+
+  <li><u>
+    <strong>Yang, Zhipeng</strong>; Zhu, Ling.
+    “<a class="paper-link" href="https://arxiv.org/abs/2505.02036" target="_blank" rel="noopener noreferrer">
+      Bound states of nonlinear Dirac equations on periodic quantum graphs
+    </a>.”
+  </u>
+    <span class="paper-resources"><a href="https://arxiv.org/pdf/2505.02036" target="_blank" rel="noopener noreferrer" aria-label="PDF: Bound states of nonlinear Dirac equations on periodic quantum graphs">[PDF]</a> <a href="posters/periodic-quantum-graphs-dirac-bound-states.png" target="_blank" rel="noopener noreferrer" aria-label="Poster: Bound states of nonlinear Dirac equations on periodic quantum graphs">[Poster]</a></span>
+  </li>
+</ol>
+</section>
+
+    
+<section id="activities">
+  <h2>Activities</h2>
+
+  <!-- Scoped styles just for Activities -->
+  <style>
+    #activities { --lh: 1.75; }
+    #activities p, #activities li { line-height: var(--lh); text-align: justify; text-justify: inter-word; hyphens: auto; }
+    #activities h3 { margin: 1.2rem 0 .6rem; }
+    #activities ul { margin: .2rem 0 1.0rem 1.2rem; }
+    #activities li { margin: 0 0 .5rem; }
+    /* 可选的小卡片样式（若你以后想把每块包成卡片，把内容包在 .card 里即可） */
+    #activities .card { border:1px solid #eee; border-radius:10px; padding:12px 14px; background:#fff; }
+  </style>
+
+  <!-- Honors and Awards -->
+  <h3>Honors and Awards</h3>
+  <ul>
+    <!-- 示例格式：年份 — 奖项名称，授予机构（可多行） -->
+    <li>Xingdian Talent, Yunnan Province, 2023.</li>
+    <li>Excellent Thesis Award, Yunnan Province, 2020.</li>
+    <li>Excellent Thesis Award, Yunnan Normal University, 2018.</li>
+    <li>Yunnan Provincial Government Scholarship, Yunnan Normal University, 2017.</li>
+    <li>The Wu Daguan Scholarship for graduate students, Yunnan Normal University, 2017.</li>
+    <li>National Scholarship for graduate students, Yunnan Normal University, 2016.</li>
+    <li>Outstanding Graduates Awards, Harbin Normal University, 2015.</li>
+    <li>National Encouragement Scholarship, Harbin Normal University, 2012, 2013, 2014.</li>
+    <!-- ↑ 将以上占位替换为真实内容即可；不需要的条目直接删除 -->
+  </ul>
+  
+  <!-- Professional Service -->
+<h3>Professional Service</h3>
+
+<style>
+  /* 仅作用于 Activities 区域 */
+  #activities .resp-block{ margin: .8rem 0 1.0rem; }
+  #activities .resp-block h4{
+    margin: .2rem 0 .4rem;
+    font-size: 1.02em;
+    font-weight: 700;
+  }
+  #activities .resp-block ul{ margin-left: 1.1rem; }
+  #activities .resp-block li{ margin-bottom: .4rem; }
+  #activities .subcat{ font-weight: 600; }
+</style>
+
+<div class="resp-block">
+  <ul>
+    <li>
+      <span class="subcat">Refereeing</span>
+      <ul>
+        <li><em>Mathematical Reviews </em> </li>
+        <li><em>zbMATH</em> </li>
+        <li><em>Acta Mathematica Scientia</em> </li>
+        <li><em>Annali della Scuola Normale Superiore di Pisa, Classe di Scienze</em> </li>
+         <li><em>Applied Mathematics Letters</em> </li>
+         <li><em>Boundary Value Problems</em></li>
+         <li><em>Complex Variables and Elliptic Equations</em> </li>
+         <li><em>Discrete and Continuous Dynamical Systems-A</em></li>
+         <li><em>Discrete and Continuous Dynamical Systems-S</em></li>
+         <li><em>Electronic Research Archive</em> </li>
+         <li><em>Fractal and Fractional</em> </li>
+         <li><em>IEEE Signal Processing Letters</em> </li>
+         <li><em>International Journal of Applied and Computational Mathematics</em> </li>
+         <li><em>Journal of Function Spaces </em> </li>
+        <li><em>Journal of Mathematical Physics </em> </li>
+        <li><em>Journal of Mathematical Study </em> </li>
+        <li><em>Kyungpook Mathematical Journal </em> </li>
+        <li><em>Qualitative Theory of Dynamical Systems </em> </li>
+        <li><em>Mathematical Methods in the Applied Sciences </em> </li>
+        <li><em>Mathematics </em> </li>
+        <li><em>Novi Sad Journal of Mathematics </em></li>
+        <li><em>Zeitschrift für angewandte Mathematik und Physik </em> </li>
+        <li><em>The Journal of Geometric Analysis </em> </li>     
+      </ul>
+    </li>
+    <li>
+      <span class="subcat">Conference & Program Committees</span>
+      <ul>
+        <li>Seminar on Analysis of Partial Differential Equations weekly (online).</li>
+        <li>2025：The 1st Yunnan Symposium on Nonlinear Analysis and Nonlinear Partial Differential Equations </li>
+        <li> 2025: YNNU Advanced Workshop in Mathematics II </li>
+        <li>2025: Kunming Seminar on Nonlinear Analysis </li>
+        <li> 2024: YNNU Advanced Workshop in Mathematics I</li>
+        <li> 2024: The 2nd Lianda Mathematics Graduate Summer School </li>
+        <li>2024: Workshop on Nonlinear Analysis and Partial Differential Equations </li>
+        <li>2024: Young Scholars Forum on Nonlinear Analysis </li>
+        <li> 2023: The 1nd Lianda Mathematics Graduate Summer School</li>        
+      </ul>
+    </li>
+  </ul>
+</div>
+
+  
+<!-- Talks -->
+  <h3>Talks</h3>
+  <div class="resp-block">
+  <ul>
+    <li>
+      <span class="subcat">Conference talks</span>
+      <ul>
+          <!-- 示例格式：报告题目 — 会议/讲座系列，地点/主办单位，日期 -->
+    <li>
+     2025.07: 15th International ISAAC Congres, Nazarbayev University, Kazakhstan.
+    </li>
+    <li>
+     2025.05: International Conference on Nonlinear Analysis and 23rd National Conference on Nonlinear Functional Analysis, Jiangsu University of Technology, China.
+    </li>
+    <li>
+     2025.04: 2025 Workshop on Nonlinear Partial Differential Equations, Nanjing Normal University, China.
+    </li>
+    <li>
+     2024.12: Tianyuan Mathematics Research Center, China.
+    </li>
+    <li>
+     2023.07: 2023 Workshop on Harmonic Analysis, Harbin Institute of Technology, China.
+    </li>
+    <li>
+     2023.06: 2023 Xi’an Frontier Forum on Nonlinear Functional Analysis, Shaanxi Normal University, China.
+    </li>
+    <li>
+     2023.05: International Conference on Nonlinear Analysis and 22rd National Conference on Nonlinear Functional Analysis, Guizhou Minzu University, China.
+    </li>
+    <li>
+     2022.07: 2022 Annual Conference of the Yunnan Mathematical Society, Zhaotong University, China.
+    </li>
+    <li>
+     2022.07: The 8th Western China Conference on Partial Differential Equations, Guizhou Normal University, China.
+    </li>
+    <li>
+     2022.02: Conference on Microlocal and Global Analysis in Geometry and Mathematical Physics, University of Potsdam, Potsdam, Germany.
+    </li>
+    <li>
+     2020.02: Conference on Microlocal and Global Analysis in Geometry and Mathematical Physics, University of Potsdam, Potsdam, Germany.
+    </li>
+  </ul>
+    </li>
+    <li>
+      <span class="subcat">Seminar talks</span>
+      <ul>
+        <li>2025.07: Academy of Mathematics and System Sciences</li>
+        <li>2025.05: Yunnan Normal University</li>
+        <li>2025.04: Kunming University </li>
+        <li>2025 Kunming Seminar on Nonlinear Analysis </li>
+        <li>2024.11: Wuhan Institute of Physics and Mathematics, Chinese Academy of Sciences </li>
+        <li>2024.11: Harbin Normal University </li>
+        <li>2023.08: ShanghaiTech University </li>
+        <li>2023.06: Renmin University of China </li>
+        <li>2022.07: Chongqing Normal University </li>        
+         <li>2022.05: Gannan Normal University </li>  
+         <li>2022.04: Nanjing Normal University </li>  
+      </ul>
+    </li>
+  </ul>
+</div>
+  
+
+    
+  </ul>
+  <!-- Conference Attended -->
+  <h3>Conference Attended</h3>
+  <ul>
+    <!-- 示例格式：会议名称，主办单位/地点，日期（可附海报/程序链接） -->
+    <li>
+      2025.Aug 20-25: China-Korea Workshop on Partial Differential Equations, University of Science and Technology of China, China.
+    </li>
+    <li>  2025.Jul 21-25: 15th International ISAAC Congres, Nazarbayev University, Kazakhstan. </li>
+     <li> 2025.May 23-26: International Conference on Nonlinear Analysis and 23rd National Conference on Nonlinear Functional Analysis, Jiangsu University of Technology, China.  </li>
+     <li>2025.May 9-11: The 12th Young Scholars Forum on Partial Differential Equations, Shanxi University, China.   </li>
+     <li> 2025.Apr 25-27: Workshop on Nonlinear Partial Differential Equations, Nanjing Normal University, China, April 25-27, 2025  </li>
+     <li> 2025.Dec 8-14: Tianyuan Mathematics Research Center, China.  </li>
+     <li> 2024.Jul 19-22: 2024 Annual Conference of the Yunnan Mathematical Society, Baoshan University, China.  </li>
+     <li> 2024.Jun 9-14: Tianyuan Mathematics Research Center, China.  </li>
+     <li> 2024.May 10-13: The 11th Young Scholars Forum on Partial Differential Equations, Anhui Normal University, China.  </li>
+     <li> 2023.Dec 22-25: The 2023 Annual Conference of the Chinese Mathematical Society, Dalian University of Technology, China.  </li>
+     <li> 2023.Jul 21-24: 2023 Annual Conference of the Yunnan Mathematical Society, Chuxiong Normal University, China.  </li>
+     <li>2023.Jul 10-12: 2023 Workshop on Harmonic Analysis, Harbin Institute of Technology, China.  </li>
+     <li> 2023.Jun 22-24: 2023 Xi’an Frontier Forum on Nonlinear Functional Analysis, Shaanxi Normal University, China.  </li>
+     <li> 2023.May 19-22: International Conference on Nonlinear Analysis and 22rd National Conference on Nonlinear Functional Analysis, Guizhou Minzu University, China.  </li>
+     <li> 2023.May 12-15: The 10th Young Scholars Forum on Partial Differential Equations, Northwestern Polytechnical University, China.  </li>
+     <li> 2022.Jul 16-18: 2022 Annual Conference of the Yunnan Mathematical Society, Zhaotong University, China.  </li>
+      <li> 2021.Jul 23-26: International Conference on Nonlinear Analysis and 21th National Conference on Nonlinear Functional Analysis,Yunnan Normal University, China.  </li>
+     <li>  2021.Feb 15-19: Conference on Microlocal and Global Analysis in Geometry and Mathematical Physics, University of Potsdam, Germany.  </li>
+      <li>2019.Aug 7-8: Workshop on Dynamics of PDEs from Fluids and Nonlinear Waves, Nanjing University, China.   </li>
+     <li> 2019.Jun 15-17: International Workshop on Nonlinear Analysis and Reaction Diffusion equation, Harbin Normal University, China.  </li>
+      <li> 2019.May 10-12: Workshop on Nonlinear Analysis and its Applications of Young Scholars, Central China Normal University, China.  </li>
+     <li>2019.Apr 22-26: Workshop on Emerging Areas in Reaction-diffusion Systems: Mathematical Theory and Applications to Physics, Biology and the Social Sciences, East China Normal University, China.   </li>
+      <li>2018.Nov 30-Dec 3: 2018 Workshop on Nonlinear Analysis of Young Scholars, Yunnan Normal University, China.   </li>
+     <li>2018.May 14-18: International Conference on Variational Methods (ICVAM-4), Chern Institute of Mathematics, Nankai University, China.   </li>
+      <li>2018.May 11-14: International Conference on Nonlinear Analysis and 20th National Conference on Nonlinear Functional Analysis, Shanxi University, China.   </li>
+     <li> 2017.Jun 14-17: 11th East China Partial Differential Equations Conference, East China Normal University, China.  </li>
+    <li>2017.May 25-27: International Conference on Nonlinear Functional Analysis, Yunnan Normal University, China.   </li>
+    <li>2016.May 20-22: International Conference on Nonlinear Analysis and 19th National Conference on Nonlinear Functional Analysis, Central China Normal University, China.   </li>
+    <li>2014.Jul 14-16: International Conference on Nonlinear Analysis and 18th National Conference on Nonlinear Functional Analysis, Harbin Normal University, China.   </li>
+  </ul>
+</section>
+
+   
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <b>指导研究生:每年可招收基础数学方向研究生2-4名，欢迎对偏微分方程、调和分析等领域感兴趣的同学提前联系。</b>
+      <!-- 放在 #teaching 里，替换原来的三行 <ul> 名单 -->
+
+<style>
+  /* 仅作用于 Teaching 这块 */
+  #teaching ul.cohorts > li{ margin-bottom:.75rem; }
+  #teaching .year{ font-weight:700; }
+  #teaching .subcat{ font-weight:600; }
+  #teaching ul.inner{ margin:.35rem 0 .5rem 1.2rem; }
+  #teaching ul.persons > li{ margin:.25rem 0; }
+</style>
+<!-- ============ Option B：按“人名”分两类 ============ -->
+<ul class="cohorts by-person">
+  <li>
+    <span class="year">2026级：</span>
+    <ul class="inner persons">
+       <li>
+        杜兴宇
+      </li>
+      <li>
+        胡豪
+      </li>
+       <li>
+        金兰洁
+      </li>
+      <li>
+        袁张敏
+        </li>
+    </ul>
+  </li>
+  
+  <li>
+    <span class="year">2025级：</span>
+    <ul class="inner persons">
+       <li>
+        马引倩
+          <ul class="inner">
+          <li><span class="subcat"></span>获得2026年硕士研究生二等奖学金（5000元）</li>
+         </ul>
+      </li>
+      <li>
+        施伯佳
+         <ul class="inner">
+          <li><span class="subcat"></span>获得2026年“华为杯”第二十三届中国研究生数学建模竞赛国家二等奖</li>
+          <li><span class="subcat"></span>获得2026年硕士研究生二等奖学金（5000元）</li>
+         </ul>
+      </li>
+       <li>
+        杨江燕
+         <ul class="inner">
+          <li><span class="subcat"></span>获得2026年“华为杯”第二十三届中国研究生数学建模竞赛国家二等奖</li>
+          <li><span class="subcat"></span>获得2026年硕士研究生二等奖学金（5000元）</li>
+        </ul>
+      </li>
+      <li>
+        杨昕昕
+        <ul class="inner">
+          <li><span class="subcat"></span>获得2026年“华为杯”第二十三届中国研究生数学建模竞赛国家二等奖</li>
+          <li><span class="subcat"></span>获得2026年硕士研究生三等奖学金（3000元）</li>
+        </ul>
+        </li>
+    </ul>
+  </li>
+
+  <li>
+    <span class="year">2024级：</span>
+    <ul class="inner persons">
+      <li>
+        任宗雄
+        <ul class="inner">
+          <li><span class="subcat"></span>获得2025年硕士研究生三等奖学金（3000元）</li>
+          <li><span class="subcat"></span>获得2026年硕士研究生省政府奖学金（10000元）</li>
+          <li><span class="subcat"></span>主持云南师范大学2026年度研究生科研创新基金：四元数球面上改进的Sobolev不等式.  </li>
+          <li><span class="subcat"></span>Ren, Zongxiong and Yang, Zhipeng：Improved Sobolev Inequalities on the Quaternionic Sphere. arXiv:2603.28469.</li>
+          <li><span class="subcat"></span>Ren, Zongxiong and Yang, Zhipeng：Fractional Sobolev-type embedding on CR sphere and Heisenberg group. arXiv:2604.18102.</li>
+        </ul>
+      </li>
+      <li>
+        谭豪
+         <ul class="inner">
+           <li><span class="subcat"></span>获得2025年硕士研究生三等奖学金（3000元）</li>
+           <li><span class="subcat"></span>获得2026年硕士研究生国家奖学金（20000元）</li>
+           <li><span class="subcat"></span>获得2026年度“萧文灿数学教育基金”优秀研究生奖学金（20000元）</li>
+           <li><span class="subcat"></span>获得2026年度云南师范大学研究生优秀科技创新成果奖一等奖</li>
+          <li><span class="subcat"></span>主持云南师范大学2026年度研究生科研创新基金：等距群作用下闭黎曼流形上改进的分数阶Sobolev嵌入.  </li>
+          <li><span class="subcat"></span>Tan, Hao; Yan, Zetian and Yang, Zhipeng：Sharp Fractional Sobolev Embeddings on Closed Manifolds. to appear in Sci. China Math. </li>
+          <li><span class="subcat"></span>Tan, Hao and Yang, Zhipeng：Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions. arXiv:2603.28451.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+
+  <li>
+    <span class="year">2023级：</span>
+    <ul class="inner persons">
+      <li>
+        罗娇：昆明市昆华实验中学
+        <ul class="inner">
+          <li><span class="subcat"></span>获得2024年硕士研究生二等奖学金（5000元）</li>
+          <li><span class="subcat"></span>获得2025年硕士研究生国家奖学金（20000元）</li>
+          <li><span class="subcat"></span>主持云南师范大学2025年度研究生科研创新基金：分数阶Schrödinger-Poisson系统解的存在性研究</li>
+          <li><span class="subcat"></span> Luo, Jiao and Yang, Zhipeng：Existence and Concentration of Multiple Positive Solutions for a Logarithmic Fractional Schrödinger-Poisson System. arXiv:2604.04148.</li>
+          <li><span class="subcat"></span> Luo, Jiao and Yang, Zhipeng：Existence and concentration of multiple solutions for the fractional logarithmic Schrödinger-Poisson system via the penalization method. to appear in J. Nonlinear Var. Anal.</li>
+        <li><span class="subcat"></span> Luo, Jiao; Yang, Zhipeng; Zeng, Anbiao; Zhu, Ling：Fractional Schrödinger–Poisson system involving concave and convex nonlinearities. Z. Anal. Anwend. 44 (2025), no.1–2, 235–250.</li>
+        </ul>       
+      </li>
+      <li>
+        朱灵：官渡区第二中学
+        <ul class="inner">
+          <li><span class="subcat"></span>获得2024年硕士研究生二等奖学金（5000元）</li>
+          <li><span class="subcat"></span>获得2025年硕士研究生一等奖学金（8000元）</li>
+          <li><span class="subcat"></span>主持云南师范大学2025年度研究生科研创新基金：量子图上的Dirac方程解的存在性和多重性</li>
+          <li><span class="subcat"></span>Yang, Zhipeng and Zhu, Ling：Spectral properties and bound states of the Dirac equation on periodic quantum graphs. arXiv:2601.22603.</li>
+           <li><span class="subcat"></span>Yang, Zhipeng and Zhu, Ling：Bound states of nonlinear Dirac equations on periodic quantum graphs. arXiv:2505.02036.</li>
+         <li><span class="subcat"></span>Luo, Jiao; Yang, Zhipeng; Zeng, Anbiao; Zhu, Ling：Fractional Schrödinger–Poisson system involving concave and convex nonlinearities. Z. Anal. Anwend. 44 (2025), no.1–2, 235–250.</li>
+        </ul>
+      </li>
+      <li>
+        曾安彪：昆明西南联大研究院附属学校
+        <ul class="inner">
+          <li><span class="subcat"></span>获得2024年硕士研究生二等奖学金（5000元）</li>
+          <li><span class="subcat"></span>获得2025年硕士研究生国家奖学金（20000元）</li>
+          <li><span class="subcat"></span>Wang, Hongjie; Yang, Zhipeng; Zeng, Anbiao：<a href="https://doi.org/10.1016/j.amc.2026.130433" target="_blank" rel="noopener noreferrer">Critical fractional Schrödinger-Poisson equation with superlinear logarithmic perturbation</a>. Appl. Math. Comput. 538 (2027), Paper No. 130433.</li>
+          <li><span class="subcat"></span> Zeng, Anbiao and Gu, Guangze：Infinitely many negative energy solutions for fractional Schrödinger-Poisson systems. Appl. Math. Lett. 162 (2025), Paper No. 109389, 6 pp.</li>
+           <li><span class="subcat"></span>Luo, Jiao; Yang, Zhipeng; Zeng, Anbiao; Zhu, Ling：Fractional Schrödinger–Poisson system involving concave and convex nonlinearities. Z. Anal. Anwend. 44 (2025), no.1–2, 235–250.</li>
+           </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+      <b>指导竞赛:</b>
+      <ul>
+        <li>2026年: 施伯佳、杨昕昕、杨江燕获“华为杯”第二十三届中国研究生数学建模竞赛国家二等奖</li>
+        <li>2026年: 张秦铭、张自航、巩岳阳获2026高教社杯全国大学生数学建模竞赛云南省一等奖</li>
+        <li>2025年: 蔡振阳获第十六届全国大学生数学竞赛决赛(数学类高年级)国家二等奖</li>
+        <li>2025年: 李仙、杨洪明、李安英获2025高教社杯全国大学生数学建模竞赛云南省一等奖</li>
+        <li>2025年: 尹杨梦思、吴丽兰、张惠婷获2025高教社杯全国大学生数学建模竞赛云南省一等奖</li>
+        <li>2024年: 蔡振阳获第十六届全国大学生数学竞赛(数学B类)省一等奖</li>
+        <li>2024年: 霍李蕾、杨洪明、沈思仪获2024高教社杯全国大学生数学建模竞赛云南省一等奖</li>
+        <li>2024年: 蔡振阳、钱雨萌、李航程获2024高教社杯全国大学生数学建模竞赛云南省二等奖</li>
+        <li>2024年: 肖旋、张文聪、白梓辰获2024高教社杯全国大学生数学建模竞赛云南省二等奖</li>
+        <li>2024年: 罗梅标、龙睿、杨品洋获2024高教社杯全国大学生数学建模竞赛云南省三等奖</li>
+        <li>2023年: 蔡振阳获第十五届全国大学生数学竞赛(数学B类)省一等奖</li>
+        <li>2023年: 贾福飞获第十四届全国大学生数学竞赛(数学B类)省二等奖</li>
+        <li>2023年: 蔡霓烁获第十四届全国大学生数学竞赛(数学B类)省二等奖</li>
+        <li>2023年: 蔡霓烁、苏春婷、环丽红获2023高教社杯全国大学生数学建模竞赛云南省三等奖</li>
+      </ul>
+      
+      <b>Undergraduate Students:</b>
+      <ul>
+        <li>2026.3-2026.7: Advanced Mathematics (Calculus II)</li>
+        <li>2026.3-2026.7: Advanced Mathematics (Retake Class)</li>
+        <li>2025.9-2026.1: Advanced Mathematics (Calculus I)</li>
+        <li>2024.9-2025.1: Advanced Mathematics (Calculus I)</li>
+        <li>2023.9-2024.1: Partial Differential Equations</li>
+        <li>2023.9-2024.1: Advanced Mathematics (Calculus I)</li>
+        <li>2023.3-2023.7: Advanced Mathematics (Calculus II)</li>
+      </ul>
+      <b>Graduate Students:</b>
+      <ul>
+        <li>2025.9-2026.1: Functional Inequalities on the Heisenberg Group</li>
+        <li>2025.9-2026.1: An introduction to semilinear evolution equations</li>
+        <li>2025.3-2025.7: Nonlinear Analysis on Manifolds:Sobolev Spaces and Inequalities</li>
+        <li>2025.3-2025.7: Advanced Readings Seminar</li>
+        <li>2024.9-2025.1: Minimax Theory</li>
+        <li>2023.9-2024.1: Minimax Theory</li>
+        <li>2022.9-2023.1: Functional Analysis</li>
+      </ul>
+    </section>
+
+    <section id="apde-seminar">
+  <h2>APDE Seminar</h2>
+
+  <div class="seminar-intro">
+    Starting in Fall 2025, <a href="https://math.ynnu.edu.cn/info/1027/2054.htm" target="_blank" rel="noopener noreferrer">Dr. Guangze Gu</a> and I start organizing a hybrid seminar on Analysis of Partial Differential Equations, we want to
+    bring together as many researchers as possible to share recent results, learn from each another, and foster new collaborations. Seminar will be held via Tencent（VooV） Meeting（<a href="https://voovmeeting.com/download-center.html?from=1002" target="_blank" rel="noopener noreferrer">Link</a>）; if you would like to receive the link or be
+    added to the mailing list, please email either organizer. This seminar is supported by the National Natural Science Foundation of China (NSFC:12301145、12561020).
+  </div>
+
+  <!-- ===== Styles (scoped to seminar) ===== -->
+  <style>
+    /* 更好看的介绍信息块 + 两端对齐 */
+    #apde-seminar .seminar-intro{
+      background: linear-gradient(180deg,#f6faff 0%, #ffffff 100%);
+      border: 1px solid #dbeafe;
+      border-left: 5px solid #3b82f6;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 10px 0 18px;
+      color: #26466f;
+      text-align: justify;
+      text-justify: inter-ideograph;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      word-break: break-word;
+    }
+    #apde-seminar .seminar-intro a{
+      color:#1d4ed8;
+      font-weight:600;
+      text-decoration:none;
+      border-bottom: 1px dotted rgba(29,78,216,.35);
+    }
+    #apde-seminar .seminar-intro a:hover{ text-decoration:underline; }
+
+    /* 列表与卡片 */
+    #apde-seminar .talks-wrap{display:grid;grid-template-columns:1fr;gap:14px}
+    #apde-seminar .talk-card{
+      border:1px solid #e6e6e6;border-radius:10px;padding:14px 16px;background:#fff;
+      box-shadow:0 1px 2px rgba(0,0,0,.03)
+    }
+    #apde-seminar .talk-card.upcoming{border-color:#d7e8ff;background:#fbfdff}
+    #apde-seminar .talk-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+
+    /* “Next talk” 更醒目 */
+    #apde-seminar .tag{
+      font-size:14px; line-height:1; border:1px solid #cfe0ff; background:#eef5ff; color:#1d4ed8;
+      border-radius:999px; padding:6px 10px; font-weight:700; letter-spacing:.2px;
+    }
+    #apde-seminar .talk-card.upcoming .tag{ font-size:16px; padding:7px 12px; }
+
+    #apde-seminar .talk-title{font-weight:700}
+    #apde-seminar .talk-meta{color:#555;font-size:14px;margin:6px 0 8px}
+    #apde-seminar .talk-meta .sep{opacity:.5;margin:0 6px}
+    #apde-seminar .talk-meta a{ text-decoration:none; border-bottom:none; color:#2b5fb0; }
+    #apde-seminar .talk-meta a:hover{ text-decoration:underline; }
+
+    #apde-seminar .btns{display:flex;gap:8px;flex-wrap:wrap}
+    #apde-seminar .btn{
+      font-size:13px;border:1px solid #ddd;border-radius:8px;background:#f8f8f8;padding:6px 10px;cursor:pointer;text-decoration:none;color:inherit
+    }
+    #apde-seminar .btn:hover{background:#f1f1f1}
+
+    /* 摘要/简介也两端对齐 */
+    #apde-seminar details.abstract > div,
+    #apde-seminar details.speaker > div{
+      text-align: justify;
+      text-justify: inter-ideograph;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      word-break: break-word;
+    }
+
+    #apde-seminar details.abstract, #apde-seminar details.speaker{margin-top:8px}
+    #apde-seminar details.abstract summary, #apde-seminar details.speaker summary{cursor:pointer;color:#2b5fb0}
+    #apde-seminar .muted{color:#777}
+    #apde-seminar .subsec-title{margin:18px 0 8px;font-size:18px}
+
+    @media (min-width: 860px){
+      #apde-seminar .talks-wrap{grid-template-columns:1fr 1fr}
+      #apde-seminar .talk-card.wide{grid-column:1 / -1}
+    }
+  </style>
+
+  <!-- Upcoming -->
+  <div id="next-talk" class="talks-wrap"></div>
+
+  <!-- Past list -->
+  <h3 class="subsec-title">Past talks</h3>
+  <div id="past-talks" class="talks-wrap"></div>
+
+  <!-- ===== Data (edit here to add talks) ===== -->
+  <ul id="apde-data" style="display:none">
+     <li class="talk"
+      data-datetime="2026-06-16T16:00:00+08:00"
+      data-duration="90"
+      data-title="Lattice distorsions of crystals in one and two dimensions"
+      data-speaker="Eric Séré"
+      data-speaker-url="https://www.ceremade.dauphine.fr/~sere/"
+      data-speaker-bio="Eric Séré现为法国巴黎九大数学教授，主要从事数学物理、偏微分方程、变分理论等领域的理论研究，特别是在量子多体系统分析领域做出过具有国际影响力的系列研究成果，在Bullet. AMS、CPAM、Duke Math. J.、JEMS等国际顶尖数学期刊上发表论文60余篇，曾担任国际数学杂志AIH. Poincare-Analyse Non Lineaire主编。"
+      data-affil="Université Paris Dauphine"
+      data-room="#腾讯会议：450-373-9077"
+      data-room-url="https://meeting.tencent.com/p/4503739077"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="This talk is based on joint works with Mauricio Garcia Arroyo, David Gontier, Adechola Kouande and Thaddeus Roussigne. We consider a tight-binding model for polyacetylene (1D crystal) and graphene (2D crystal), where distortion of the lattice is allowed, but penalized by a quadratic energy multiplied by a positive elasticity parameter. The question is to characterise the energy minimisers. It is known from earlier works that if a distorsion occurs in these minimisers, it is periodic. It also known that the distorsion always occurs in 1D at zero temperature, a phenomenon known as Peierls instability. We show that Peierls instability disappears in 1D above a critical temperature. In 2D we show that distorsion only occurs when the elasticity parameter is smaller than a critical value, and we characterise it precisely. We also discuss the influence of defects in the crystals considered.">
+    </li>
+    
+     <li class="talk"
+      data-datetime="2026-04-09T14:00:00+08:00"
+      data-duration="90"
+      data-title="Existence of the extremals for the high order Hardy-Sobolev-Maz’ya inequalities"
+      data-speaker="陶春霞"
+      data-speaker-url="https://stxy.btbu.edu.cn/szdw/sxyyysxxsz/fjsyysxx/73272fabee634c46965496f2735123d1.htm"
+      data-speaker-bio="陶春霞，北京工商大学数学与统计学院副教授，2021年于北京师范大学获得博士学位，曾赴美国麻省理工学院及西班牙巴斯克应用数学中心学术访问，获批国家自然科学基金青年项目，主要从事几何泛函不等式方面的研究，相关研究成果发表在《Trans. Amer. Math. Soc.》《J. Funct. Anal.》《Rev. Mat. Iberoam.》等杂志上。"
+      data-affil="北京工商大学"
+      data-room="#腾讯会议：450-373-9077"
+      data-room-url="https://meeting.tencent.com/p/4503739077"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, we will first recall some sharp geometric inequalities and their extremals. Then we will present our recent progress on the existence of extremals for Hardy-Sobolev-Maz’ya inequalities (HSM) on the upper-half space. We develop the dual theory of minimizing sequence, the concentration-compactness principle for radial function on the hyperbolic setting, which combined with Helgason-Fourier analysis and the Riesz rearrangement inequality on the hyperbolic space, resolves the lack of compactness. As an application, we also obtain the existence and symmetry of the positive solution for the high order critical Brezis-Nirenberg equation on the entire hyperbolic space.">
+    </li>
+    
+    <li class="talk"
+      data-datetime="2026-04-02T14:30:00+08:00"
+      data-duration="90"
+      data-title="Complete resolution of Brezis–Nirenberg problem for Moser-Trudinger growth in bounded planar domain"
+      data-speaker="陈露"
+      data-speaker-url="https://math.bit.edu.cn/szdw/jgml/sxx/cl/index.htm"
+      data-speaker-bio="陈露，北京理工大学长聘副教授，博导，小米青年学者。2018年博士毕业于北京师范大学，主持国家自然科学基金青年项目和面上项目各一项，参与一项国家重点研发青年科学家项目, 研究方向为非线性泛函分析和偏微分方程。目前研究兴趣主要在几何不等式及其临界点的最优稳定性，各向异性的极小曲面和等周问题，唯一连续性延拓和小量传播以及单次被动观测反演和时谐散射理论，在Proc. Lond. Math. Soc.，Analysis & PDE,  JMPA,  Adv. Math,  Math. Ann.,  Trans. AMS等一流数学杂志期刊发表论文40余篇。"
+      data-affil="北京理工大学"
+      data-room="#腾讯会议：450-373-9077"
+      data-room-url="https://meeting.tencent.com/p/4503739077"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, I will first recall the sharp Moser-Trudinger inequality in bounded domain and present our recent progress in the optimal concentration level and capillary Moser-Trudinger inequality outside convex domain.  Then I will introduce the sharp effect of L^2 pertubation on the extremals of existence and non-existence for Moser-Trudinger and Adams inequality on the whole space, solving the extremal conjecture proposed by E. Lenzmann. Finally, I will give a complete resolution of Brezis–Nirenberg conjecture proposed by D. Fegueiredo and B. Ruf  for Moser-Trudinger growth in bounded planar domain. Some interesting open problems will be also discussed. ">
+    </li>
+    
+      <li class="talk"
+      data-datetime="2026-03-24T14:00:00+08:00"
+      data-duration="90"
+      data-title="乘积流形上的若干不等式和方程问题 "
+      data-speaker="李俊钢"
+      data-speaker-url="https://sites.google.com/site/junganglihome/home"
+      data-speaker-bio="李俊钢，中国科学技术大学特任教授，主要从事流形上最佳几何不等式及相关椭圆方程问题研究。"
+      data-affil="中国科学技术大学"
+      data-room="#腾讯会议：450-373-9077"
+      data-room-url="https://meeting.tencent.com/p/4503739077"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="我们将报告乘积流形上Sobolev型不等式和Moser-Trudinger型不等式的一些新进展。我们还将考虑这些不等式在与共形几何相关的半线性方程中的应用。">
+    </li>
+    
+     <li class="talk"
+      data-datetime="2026-01-07T10:00:00+08:00"
+      data-duration="90"
+      data-title="Three Notes on Singularity Analysis "
+      data-speaker="黄益"
+      data-affil="南京师范大学"
+      data-room="939-7737-2516/同析4号楼406会议室"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk I will summarize three results on singularity analysis of PDEs. They are respectively the gradient blowup profile of nonlinear heat equations (joint with Hatem Zaag), the concentration of Davey-Stewartson II equation via surface theory (joint with Iskander A. Taimanov) and the time singularity of heat semigroup related to critical Sobolev embedding such as Brezis-Gallouet inequality (joint with Tohru Ozawa, Chenmin Sun and Taiki Takeuchi).">
+    </li>
+     <li class="talk"
+      data-datetime="2025-12-23T16:00:00+08:00"
+      data-duration="60"
+      data-title="Relativistic and Discrete Eigenvalue Problems"
+      data-speaker="郭琪"
+      data-speaker-bio="郭琪，中国人民大学讲师，2021年博士毕业于中科院数学所，研究方向为临界点理论、变分法和随机图理论等，近年来主要关注Dirac方程与离散逼近等问题，主持博士后基金一项，国家自然科学基金（青年项目）一项，相关研究工作发表在JDE, SIMA, CVPDE, DCDS, JMP等杂志。"
+      data-affil="中国人民大学"
+      data-room="939-7737-2516/同析4号楼412会议室"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, I will present several distinct eigenvalue problems and explore their interconnections. The first concerns the existence of ground states for the nonlinear Dirac equation with power-type nonlinearities. I will demonstrate that, in the nonrelativistic limit, these Dirac ground states converge to the nonlinear Schrödinger ground state. The second problem involves the eigenvalue problem of the discrete Laplacian on a newly introduced random graph model, which features a higher number of connected graphs. I will examine bounds for the first eigenvalue of the discrete Laplacian and discuss an application within hyperbolic geometry.">
+    </li>
+     <li class="talk"
+      data-datetime="2025-12-23T15:00:00+08:00"
+      data-duration="60"
+      data-title="Isocapacitary estimates of Steklov eigenvalue"
+      data-speaker="沈洋"
+      data-speaker-bio="沈洋，博士毕业于清华大学数学科学系，现在复旦大学数学学院从事博士后工作，其主要从事双曲几何以及随机曲面的研究，相关研究成果发表在CMP, IMRN等国际期刊上。"
+      data-affil="复旦大学"
+      data-room="939-7737-2516/同析4号楼412会议室"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, we firstly introduce the conception and related results of Steklov eigenvalue. Then we introduce a Cheeger type inequality associated with isocapacitary constant for Steklov eigenvalue. This is a joint work with Bobo Hua.">
+    </li>
+    <li class="talk"
+      data-datetime="2025-12-09T16:00:00+08:00"
+      data-duration="90"
+      data-title="On degenerate quasilinear elliptic equations"
+      data-speaker="魏雅薇"
+      data-speaker-bio="魏雅薇，南开大学教授、博士生导师，核心数学与组合数学教育部重点实验室副主任。主要研究退化型非线性偏微分方程、非线性偏微分方程及应用、博弈理论及应用等。主持国家自然科学基金面上项目2项，2019年入选南开大学百名青年学科带头人计划，2021年荣获南开大学“良师益友”奖。"
+      data-speaker-url="https://my.nankai.edu.cn/sms/wyw/list.htm"
+      data-affil="南开大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, we will concerns two kinds of degenerate quasilinear elliptic equations. For the cone degenerate p-Laplace equation, we provide the Alexandrov-Bakelman-Pucci and Hölder estimates by defining the cone distance; furthermore, we get the existence of viscosity solutions through domain approximation and function convergence; finally, we obtain the existence of weak solutions. For the quasilinear subelliptic equation derived from Hörmander vector fields, we obtain the removable singularities and Harnack inequality by a sharp Sobolev inequalities; furthermore, we get the Hölder continuity when domain Ω is equiregular.">
+    </li>
+    <li class="talk"
+      data-datetime="2025-12-03T16:00:00+08:00"
+      data-duration="90"
+      data-title="On the Dirichlet problem for the H-system"
+      data-speaker="郑有泉"
+      data-speaker-bio="郑有泉，教授，博士生导师，研究领域是非线性偏微分方程，已在 American Journal of Mathematics, Mathematische Annalen，Journal of Functional Analysis等知名数学期刊发表20余篇学术论文。主持两项国家自然科学基金项目。"
+      data-speaker-url="https://www.researchgate.net/profile/Youquan-Zheng"
+      data-affil="天津大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="Considering a Dirichlet problem for the H-system, we construct multi-bubble solutions that concentrate at distinct points as the boundary condition vanishes, with each point having the profile of a degree-2 H-bubble. This provides a partial answer to a conjecture by Brezis-Coron and Chanillo-Malchiodi regarding the limiting configuration in the case of higher degrees. This work is a collaboration with Xiang Fang (TJU), Juncheng Wei (CUHK), and Yifu Zhou (WHU).">
+    </li>
+    <li class="talk"
+      data-datetime="2025-12-01T16:00:00+08:00"
+      data-duration="90"
+      data-title="Non-local problems involving the 1-Laplace operator"
+      data-speaker="张超"
+      data-speaker-bio="张超，哈尔滨工业大学数学学院和数学研究院教授、博士生导师。研究领域为非线性椭圆和抛物型偏微分方程的基础理论，在Math. Ann., J. London Math. Soc., Calc. Var. Partial Differential Equations等权威期刊发表论文60余篇，主持国家自然科学基金项目4项。目前担任黑龙江省数学会秘书长，国际SCI期刊《Bulletin of Mathematical Sciences》编委。曾获北京大学优秀博士学位论文（2011），黑龙江省数学会第二届优秀青年学术奖（2018），哈尔滨工业大学优秀博士学位论文指导教师（2022），哈尔滨工业大学第六批青年科学家工作室学术带头人（2022），龙江学者特聘教授（2025）。 "
+      data-speaker-url="https://homepage.hit.edu.cn/zhangchao"
+      data-affil="哈尔滨工业大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="We investigate the elliptic nonlocal (1,p)-Laplace equation, which incorporates both the nonlocal one-Laplace and nonlocal p-Laplace operators. This talk focuses on establishing the Sobolev regularity of weak solutions to such equations, with a particular emphasis on proving their almost Lipschitz continuity. The main analytical tools are the finite diﬀerence quotient technique, suitable energy method and tail estimates. Based on joint work with Dingding Li.">
+    </li>
+     <li class="talk"
+      data-datetime="2025-11-26T16:00:00+08:00"
+      data-duration="90"
+      data-title="Quantitative geometric inequalities in \mathbb R^n: power growth other than 2"
+      data-speaker="张翼"
+      data-speaker-bio="张翼，中国科学院数学与系统科学研究院副研究员，国家级人才计划入选者。2013年于北航数学与应用数学专业本科毕业。博士毕业于芬兰于韦斯屈莱大学（University of Jyvaskyyla），导师为Pekka Koskela教授，之后分别在波恩大学和ETH跟随H. Koch教授和A. Figalli教授做博士后。主要研究方向为复分析，函数空间，椭圆偏微分方程以及几何不等式的稳定性等，已在国际知名杂志发表文章二十余篇. "
+      data-speaker-url="https://sites.google.com/site/ddfx023zy/home?authuser=0"
+      data-affil="中国科学院数学与系统科学研究院"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In the stability of geometric inequalities, usually one gets a growth with power 2 as a lower bound for the difference of energy. For example, this phenomenon appears in a remarkable result by Fusco, Maggi, and Pratelli for a quantitative version of the Euclidean isoperimetric inequality. In some other follow-up work one can also see this quadratic growth. During my talk, I introduce some recent results on the cases where the power is no longer 2 in Euclidean spaces.">
+    </li>
+    <li class="talk"
+      data-datetime="2025-11-24T16:00:00+08:00"
+      data-duration="90"
+      data-title="Recent results on some kinds of the planar nonlocal problems"
+      data-speaker="张彬林"
+      data-speaker-bio="张彬林，东北石油大学数学与统计学院教授，博士生导师。博士毕业于哈尔滨工业大学，先后在意大利地中海研究中心和南开大学陈省身数学研究所做过两站博士后。当前的研究兴趣是变分和拓扑方法及其在数学物理问题中的应用，特别在非局部偏微分方程解的存在性、多解性等方面取得了一系列研究结果。在Math. Ann., Math. Z., CVPDE, Nonlinearity, JDE等国际知名期刊上发表SCI论文100余篇，担任多个SCI期刊的编委。主持和参与多个国家自然科学基金项目。2019年和2021年分别入选科睿唯安“全球高被引科学家”名单,2022-2024年连续三年入选爱思唯尔“中国高被引学者”名单。"
+      data-speaker-url="https://www.researchgate.net/profile/Binlin-Zhang"
+      data-affil="东北石油大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, we present some recent results on the planar nonlocal problems, such as Schrodinger-Poisson system and Kirchhoff-type problems, in which some terms present nonlocal behaviors. Firstly, we establish the existence, multiplicity and concentration for critical planar Schrodinger-Poisson system. In particular, we also discuss the existence and concentration behaviour of sign-changing solutions for subcritical planar Schrodinger-Poisson system. Next, we consider the existence and multiplicity of solutions for the planar Kirchhoff-type equation with the convolution nonlinearity. Finally, we propose some further topics. ">
+    </li>
+    <li class="talk"
+      data-datetime="2025-11-19T16:00:00+08:00"
+      data-duration="90"
+      data-title="Quantitative blow-up suppression for the Patlak-Keller-Segel(-Navier-Stokes) system via Couette flow"
+      data-speaker="王文栋"
+      data-speaker-bio="王文栋，大连理工大学数学科学学院教授，博士生导师。博士毕业于中科院数学与系统科学研究院，曾在北京大学、香港中文大学、牛津大学从事博士后研究或担任访问学者。目前研究主要集中在非线性偏微分方程领域，特别是不可压流体方程的数学理论方面（包括Navier-Stokes方程、MHD方程、边界层、趋化模型、液晶方程等的正则性、稳定性与奇性分析）。部分论文发表在《 Arch. Ration. Mech. Anal.》，《 J. Funct. Anal.》，《Ann. Inst. H. Poincaré C Anal. Non Linéaire》，《Calc. Var. Partial Differential Equations》，《SIAM J. Math. Anal》等。"
+      data-speaker-url="https://faculty.dlut.edu.cn/wendong/zh_CN/index.htm"
+      data-affil="大连理工大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="As is well-known, the solution of the Patlak-Keller-Segel system in 2D has a critical mass of $8\pi$ and in 3D may blow up in finite time regardless of any initial cell mass. Here we are interested in the suppression of blow-up and the critical mass threshold for the Patlak-Keller-Segel-Navier-Stokes system via the Couette flow. It is proved that if the Couette flow is sufficiently strong, which can be estimated precisely, then the solutions for the system are global in time.">
+    </li>
+    <li class="talk"
+      data-datetime="2025-11-18T16:00:00+08:00"
+      data-duration="90"
+      data-title="Nonlocal Fisher-KPP free boundary problem with a non-symmetric kernel"
+      data-speaker="房祥东"
+      data-speaker-bio="房祥东，大连理工大学数学科学学院副教授，2011年至2012年赴瑞典斯德哥尔摩大学数学系访学，2024年至2025年赴澳大利亚新英格兰大学数学系访学，主要研究方向为非线性泛函分析、薛定谔方程的奇异扰动问题及非局部Fisher-KPP问题的传播动力学。"
+      data-speaker-url="https://faculty.dlut.edu.cn/2014011078/zh_CN/index.htm"
+      data-affil="大连理工大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="We investigates the principal eigenvalue $\lambda_p$ of a nonlocal diffusion operator $\mathcal{L}_{(-l, l)}^{J, c}$ with a general non-symmetric kernel $J(x)$, establishing its asymptotic limit as the interval length $l$ tends to infinity. This result is then applied to analyze the propagation dynamics of both Cauchy and free boundary problems with KPP nonlinearity. For non-symmetric kernels, we demonstrate asymmetric spreading speeds $c^{-}$ and $c^{+}$that govern propagation dynamics. While the weakly non-symmetric case ( $c_*^{-}<0<c_*^{+}$) shows similarities to symmetric kernels, the strongly non-symmetric cases ( $0 \leq c_*^{-}<c_*^{+}$and $c_*^{-}<c_*^{+} \leq 0$ ) exhibit fundamentally different behaviors, requiring novel analytical approaches. This work is joint with Prof. Du Yihong and Ni Wenjie.">
+    </li>
+    <li class="talk"
+      data-datetime="2025-11-11T16:00:00+08:00"
+      data-duration="90"
+      data-title="A General form of Newton-Maclaurin type inequalities"
+      data-speaker="任长宇"
+      data-speaker-bio="任长宇，吉林大学教授，博士生导师。主要从事非线性偏微分方程和几何分析领域问题的研究，在 k-Hessian 方程和预定曲率方程的二阶导数估计等长时间存在的公开问题上取得了一系列的进展，主要成果被《Comm. Pure Appl. Math.》，《Amer. J. Math.》，《Anal. & PDE》，《Calc. Var. PDE》，《J. Funct. Anal.》，《Int. Math. Res. Not.》等国际高水平数学期刊录用，主持参与多项国家自然科学基金项目。"
+      data-speaker-url="https://math.jlu.edu.cn/info/1061/11362.htm"
+      data-affil="吉林大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, I will  introduce a general form of the Newton- Maclaurin type inequality. We have extended the Newton- Maclaurin  inequality for elementary symmetric functions to the case of linear combinations of multiple elementary symmetric functions.">
+    </li>
+ <li class="talk"
+      data-datetime="2025-11-12T16:00:00+08:00"
+      data-duration="90"
+      data-title="Kernel estiamtes for the function of Laplacian on noncompact Riemannian symmetric spaces"
+      data-speaker="宋智鹏"
+      data-speaker-bio="宋智鹏，法国玛丽路易斯巴斯德大学和比利时根特大学联合博士。研究兴趣包括对称空间上的Fourier乘子，非交换调和分析。"
+      data-affil="Ghent University"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="Let $\mathcal{L}$ be the distinguished Laplacian on non-compact symmetric spaces $G/K$. We give a condition on a Borel function $F$ such that the kernels of the $F(\mathcal{L})$ are uniformly bounded. This condition involves the decay of $F$ only and not its derivatives. In particular, when $F$ is the oscillating function, the lower bound for the asymptotic behavior of the kernel can be obtained if $G$ is of real rank one. In the higher-rank case, under stronger assumptions on $F$ involving its derivatives, we obtain sharper estimates by applying the method of stationary phase. This is a joint work with Yulia Kuznetsova.">
+    </li>
+    
+     <li class="talk"
+      data-datetime="2025-11-05T16:00:00+08:00"
+      data-duration="90"
+      data-title="Asymptotic behavior of ground states for pseudo-relativistic Hartree equation"
+      data-speaker="陈攀"
+      data-speaker-bio="陈攀，博士毕业于中科院数学与系统科学研究院。现为上海交通大学博士后，主要研究方向为变分法，特别是Dirac方程与伪相对论方程解的存在性与渐近行为。"
+      data-affil="上海交通大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, I will present our recent studies on the ground states of the pseudo-relativistic Hartree equation. We provide a high-order asymptotic expansion for both the action and energy ground states of pseudo-relativistic Hartree equation, as well as for the corresponding energies and Lagrange multipliers. This gives a finer description of the relativistic corrections.">
+    </li>
+    <li class="talk"
+      data-datetime="2025-11-04T16:00:00+08:00"
+      data-duration="90"
+      data-title="Spiky steady states of the Keller-Segel models"
+      data-speaker="李敬宇"
+      data-speaker-bio="李敬宇，东北师范大学教授，博士生导师，主要关注生物趋化方程及流体力学方程的数学理论研究。在Proc. London Math. Soc., SIAM J. Math. Anal., M3AS, JDE 等期刊发表多篇论文。获得多项国家和省级基金的资助。"
+      data-speaker-url="https://math127.nenu.edu.cn/shuxue/WebPage/WebPageView.php?WorkCur=4&WorkType=2010900069"
+      data-affil="东北师范大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="本报告将介绍描述生物趋化现象的Keller-Segel方程尖峰斑图的存在性和动力学稳定性。具体来说，我们将从细胞的强趋化极限和信号的小扩散极限两个角度，以线性感应函数和对数感应函数为例，分别介绍信号产生型趋化模型和信号消耗型趋化模型尖峰解存在性和稳定性的研究现状、发展动态和我们的贡献。">
+    </li>
+    
+    <li class="talk"
+      data-datetime="2025-10-29T16:00:00+08:00"
+      data-duration="90"
+      data-title="Normalized solutions for mass supercritical Schrödinger equations in bounded and exterior domains"
+      data-speaker="常小军"
+      data-speaker-bio="常小军，东北师范大学数学与统计学院教授，博士生导师，美国《数学评论》评论员。主要从事非线性分析的研究，目前已在《 Ann. Inst. H. Poincaré C Anal. Non Linéaire》, 《Trans. Amer. Math.Soc.》,《J. Differential Equations》,《Nonlinearity》等国际专业期刊发表论文四十余篇，主持国家自然科学基金面上项目3项（1项在研），吉林省教育厅重点项目、吉林省科技厅面上项目等省部级课题多项。"
+      data-speaker-url="https://math127.nenu.edu.cn/shuxue/WebPage/WebPageView.php?WorkCur=4&WorkType=2015900011"
+      data-affil="东北师范大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="We present recent existence results for normalized solutions of mass supercritical nonlinear Schrödinger equations (NLSE) in bounded and exterior domains. Whereas the whole-space case has been intensively studied via Nehari–Pohozaev identities, these tools collapse on non-convex bounded sets or unbounded exterior regions. In this talk, we present some existence results for mass supercritical NLSE in general bounded domains under both Dirichlet and Neumann boundary conditions, as well as in exterior domains. Our approach employs minimax arguments that incorporates Morse index information for constrained functionals, combined with a blow-up analysis of approximate solutions with bounded Morse index and prescribed mass. ">
+    </li>
+    
+    <li class="talk"
+      data-datetime="2025-10-28T16:00:00+08:00"
+      data-duration="90"
+      data-title="非线性Dirac方程非相对论极限的新进展"
+      data-speaker="王华阳"
+      data-speaker-bio="王华阳，博士毕业于中国科学院数学与系统科学研究院，目前在北京师范大学担任励耘博士后，研究方向为非线性分析与偏微分方程，特别关注非线性Dirac方程、伪相对论方程、Hartree方程等非线性方程解的存在性、正则性、渐近行为等性质，在CVPDE、JDE、Nonlineaity、JGA等国际期刊上发表多篇学术论文。"
+      data-affil="北京师范大学"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="Dirac方程是电子运动的基本方程。非相对论极限是连接量子力学与相对论量子力学的桥梁。本次报告主要介绍关于非线性Dirac方程解的非相对论极限的若干研究进展。">
+    </li>
+
+    <li class="talk"
+      data-datetime="2025-10-20T16:00:00+08:00"
+      data-duration="90"
+      data-title="Schatten properties of commutators on twisted crossed products"
+      data-speaker="Kai Zeng"
+      data-speaker-url="https://analysis-pde.org/kai-zeng/"
+      data-affil="Ghent University"
+      data-room="939-7737-2516"
+      data-room-url="https://meeting.tencent.com/dm/glUHxxyAJ8sM"
+      data-location="腾讯会议"
+      data-join=""
+      data-abstract="In this talk, we study Fourier multiplier commutators on a twisted crossed product. We will characterise their Schatten p-class membership by that of their symbols in the associated Besov space. In addition, we show a formula on the Dixmier trace, which also gives us a characterization of the weak Schatten p-class membership of these commutators by a Sobolev space. As an example, our results applied to noncommutative Euclidean Space.">
+    </li>
+  </ul>
+
+  <!-- ===== Logic (timezone-safe + speaker bio + room link) ===== -->
+  <script>
+    (function(){
+      const now = new Date();
+
+      function parseISO(iso){
+        let d = new Date(iso);
+        if (!isNaN(d)) return d;
+        const fixed = String(iso).replace(' ', 'T').replace(/([+-]\d{2}):?(\d{2})$/, '$1$2');
+        return new Date(fixed);
+      }
+
+      function fmtRange(startISO, durationMin, timeZone){
+        const start = parseISO(startISO);
+        const dur = Number.isFinite(+durationMin) ? +durationMin : 90;
+        const end = new Date(start.getTime() + dur * 60000);
+
+        const dateOpts = { year:'numeric', month:'short', day:'numeric' };
+        const timeOpts = { hour:'2-digit', minute:'2-digit', hour12:false, hourCycle:'h23' };
+        if (timeZone){ dateOpts.timeZone = timeZone; timeOpts.timeZone = timeZone; }
+
+        const df = new Intl.DateTimeFormat(undefined, dateOpts);
+        const tf = new Intl.DateTimeFormat(undefined, timeOpts);
+        return df.format(start) + ' · ' + tf.format(start) + '–' + tf.format(end);
+      }
+
+      function escapeHTML(s){
+        return String(s||'').replace(/[&<>"']/g, c => (
+          {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]
+        ));
+      }
+
+      function renderCard(talk, {highlight=false}={}){
+        const wrap = document.createElement('div');
+        wrap.className = 'talk-card' + (highlight ? ' upcoming wide' : '');
+
+        const head = document.createElement('div');
+        head.className = 'talk-head';
+        if (highlight){
+          const tag = document.createElement('span');
+          tag.className = 'tag';
+          tag.textContent = 'Next talk';
+          head.appendChild(tag);
+        }
+        const title = document.createElement('div');
+        title.className = 'talk-title';
+        title.textContent = talk.title;
+        head.appendChild(title);
+        wrap.appendChild(head);
+
+        const meta = document.createElement('div');
+        meta.className = 'talk-meta';
+
+        const spkHTML = talk.speakerUrl
+          ? `<a href="${encodeURI(talk.speakerUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(talk.speaker)}</a>`
+          : escapeHTML(talk.speaker);
+
+        const roomHTML = talk.room
+          ? (talk.roomUrl || talk.join
+              ? `<a href="${encodeURI(talk.roomUrl || talk.join)}" target="_blank" rel="noopener noreferrer">${escapeHTML(talk.room)}</a>`
+              : escapeHTML(talk.room))
+          : '';
+
+        meta.innerHTML =
+          `<span>${fmtRange(talk.datetime, talk.durationMin)}</span>` +
+          (talk.room ? ` <span class="sep">•</span><span>${roomHTML}</span>` : '') +
+          (talk.speaker ? ` <span class="sep">•</span><span>${spkHTML}${talk.affil ? ' <span class="muted">('+escapeHTML(talk.affil)+')</span>' : ''}</span>` : '');
+        wrap.appendChild(meta);
+
+        if (talk.join){
+          const btns = document.createElement('div'); btns.className = 'btns';
+          const joinBtn = document.createElement('a');
+          joinBtn.className = 'btn'; joinBtn.textContent = 'Join link';
+          joinBtn.href = talk.join; joinBtn.target = '_blank'; joinBtn.rel = 'noopener noreferrer';
+          btns.appendChild(joinBtn);
+          wrap.appendChild(btns);
+        }
+
+        if (talk.speakerBio){
+          const detBio = document.createElement('details'); detBio.className = 'speaker';
+          const sumBio = document.createElement('summary'); sumBio.textContent = 'Speaker';
+          const pBio = document.createElement('div'); pBio.style.marginTop='6px'; pBio.textContent = talk.speakerBio;
+          detBio.appendChild(sumBio); detBio.appendChild(pBio);
+          wrap.appendChild(detBio);
+        }
+
+        if (talk.abstract){
+          const det = document.createElement('details'); det.className = 'abstract';
+          const sum = document.createElement('summary'); sum.textContent = 'Abstract';
+          const p = document.createElement('div'); p.style.marginTop='6px'; p.textContent = talk.abstract;
+          det.appendChild(sum); det.appendChild(p);
+          wrap.appendChild(det);
+        }
+        return wrap;
+      }
+
+      const dataItems = Array.from(document.querySelectorAll('#apde-data .talk'));
+      const talks = dataItems.map(li => {
+        const d = li.dataset || {};
+        return {
+          datetime: d.datetime,
+          durationMin: d.duration ? parseInt(d.duration,10) : (d.durationMin? parseInt(d.durationMin,10):60),
+          title: d.title || '',
+          speaker: d.speaker || '',
+          speakerUrl: d.speakerUrl || d['speaker-url'] || '',
+          speakerBio: d.speakerBio || d['speaker-bio'] || '',
+          affil: d.affil || '',
+          room: d.room || '',
+          roomUrl: d.roomUrl || d['room-url'] || '',
+          location: d.location || '',
+          join: d.join || '',
+          abstract: d.abstract || ''
+        };
+      }).filter(t => t.datetime);
+
+      talks.sort((a,b) => parseISO(a.datetime) - parseISO(b.datetime));
+
+      const nextWrap = document.getElementById('next-talk');
+      const pastWrap = document.getElementById('past-talks');
+
+      const upcoming = talks.filter(t => parseISO(t.datetime) >= now);
+      const past = talks.filter(t => parseISO(t.datetime) < now).reverse();
+
+      if (upcoming.length){
+        nextWrap.appendChild( renderCard(upcoming[0], {highlight:true}) );
+        upcoming.slice(1).forEach(t => nextWrap.appendChild( renderCard(t) ));
+      } else {
+        const msg = document.createElement('div');
+        msg.className = 'muted';
+        msg.textContent = 'No upcoming talks yet. Please check back soon.';
+        nextWrap.appendChild(msg);
+      }
+
+      past.forEach(t => pastWrap.appendChild( renderCard(t) ));
+    })();
+  </script>
+</section>
+
+
+    <!-- ======= 统计区：仅保留 FlagCounter ======= -->
+    <div id="site-stats" class="site-stats" role="note" aria-label="Site statistics">
+      <span class="flagcounter">
+        <a href="https://info.flagcounter.com/Obqg" target="_blank" rel="noopener noreferrer" title="View country stats">
+          <img id="flag-img"
+               src="https://s01.flagcounter.com/countxl/Obqg/bg_FFFFFF/txt_000000/border_CCCCCC/columns_4/maxflags_20/viewers_0/labels_0/pageviews_1/flags_0/percent_0/"
+               alt="Flag Counter">
+        </a>
+      </span>
+    </div>
+  </div><!-- /.main -->
+
+  <!-- 抽屉 + 单页路由脚本 -->
+  <script>
+    (function(){
+      const btn = document.getElementById('menu-btn');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('backdrop');
+
+      function openMenu(){ if (!sidebar) return; sidebar.classList.add('open'); backdrop && backdrop.classList.add('show'); document.body.classList.add('menu-open'); btn && btn.setAttribute('aria-expanded','true'); }
+      function closeMenu(){ if (!sidebar) return; sidebar.classList.remove('open'); backdrop && backdrop.classList.remove('show'); document.body.classList.remove('menu-open'); btn && btn.setAttribute('aria-expanded','false'); }
+
+      btn && btn.addEventListener('click', () => { sidebar.classList.contains('open') ? closeMenu() : openMenu(); });
+      backdrop && backdrop.addEventListener('click', closeMenu);
+      window.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+      const sections = Array.from(document.querySelectorAll('section'));
+      const links = Array.from(document.querySelectorAll('#sidebar a.navlink'));
+
+      function idFromHash(hash){ const h=(hash||'').trim(); return h && h.startsWith('#') ? h.slice(1) : (h ? h : 'about'); }
+      function activate(hash){
+        const id = idFromHash(hash);
+        sections.forEach(sec => sec.classList.toggle('active', sec.id === id));
+        links.forEach(a => {
+          const li = a.querySelector('li') || a;
+          const on = a.getAttribute('href') === '#' + id;
+          li.classList.toggle('selected', !!on);
+        });
+        closeMenu();
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+
+      links.forEach(a => {
+        a.addEventListener('click', (e) => {
+          const href = a.getAttribute('href') || '';
+          if (href.startsWith('#')) {
+            e.preventDefault();
+            if (location.hash !== href) history.pushState(null, '', href);
+            activate(href);
+          }
+        });
+      });
+
+      window.addEventListener('hashchange', () => activate(location.hash));
+      if (!location.hash) history.replaceState(null, '', '#about');
+      activate(location.hash);
+    })();
+  </script>
+
+  <!-- FlagCounter 兜底：若图片加载失败则隐藏该块，避免空白 -->
+  <script>
+    (function(){
+      var img = document.getElementById('flag-img');
+      if (!img) return;
+      var wrap = img.closest('.flagcounter');
+      img.onerror = function(){ if (wrap) wrap.style.display = 'none'; };
+    })();
+  </script>
+
+  <!-- 你自己的脚本（如有） -->
+  <script src="script.js"></script>
+
+  <!-- 导航点击代码：只拦截 # 开头的锚点，外链直接跳转（与上面路由逻辑一致，可保留） -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      document.querySelectorAll('nav.sidebar a.navlink').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          const href = this.getAttribute('href') || '';
+          if (!href.startsWith('#')) return;  // 外链：不拦截
+          e.preventDefault();
+          const id = href.slice(1);
+          document.querySelectorAll('.main section').forEach(sec => sec.classList.remove('active'));
+          const target = document.getElementById(id);
+          if (target) target.classList.add('active');
+          document.querySelectorAll('nav.sidebar .selected').forEach(li => li.classList.remove('selected'));
+          const li = this.querySelector('li');
+          if (li) li.classList.add('selected');
+        });
+      });
+    });
+  </script>
+
+  <!-- About 相册（自动播放） -->
+  <script>
+    (function(){
+      const frame    = document.getElementById('about-photo-frame');
+      const viewport = document.getElementById('about-gallery');
+      const dotsWrap = document.getElementById('about-dots');
+      if (!frame || !viewport) return;
+
+      const slides = Array.from(viewport.querySelectorAll('.pf-slide'));
+      if (!slides.length) return;
+
+      slides.forEach((_, i)=>{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', 'Go to slide ' + (i+1));
+        b.addEventListener('click', ()=> { scrollToIndex(i); restartAuto(); });
+        dotsWrap.appendChild(b);
+      });
+
+      function activeIndex(){ const i = Math.round(viewport.scrollLeft / viewport.clientWidth); return Math.max(0, Math.min(i, slides.length-1)); }
+      function updateDots(){ const i = activeIndex(); dotsWrap.querySelectorAll('button').forEach((b, idx)=>{ b.setAttribute('aria-current', idx===i ? 'true' : 'false'); }); }
+      function scrollToIndex(i){ const n = (i + slides.length) % slides.length; viewport.scrollTo({ left: n * viewport.clientWidth, behavior: 'smooth' }); }
+      function go(dir){ scrollToIndex(activeIndex() + dir); }
+
+      const prev = frame.querySelector('.pf-prev');
+      const next = frame.querySelector('.pf-next');
+      prev.addEventListener('click', ()=> { go(-1); restartAuto(); });
+      next.addEventListener('click', ()=> { go(1);  restartAuto(); });
+
+      viewport.addEventListener('scroll', ()=> { window.requestAnimationFrame(updateDots); });
+      window.addEventListener('resize', updateDots);
+      viewport.addEventListener('keydown', (e)=>{
+        if (e.key === 'ArrowLeft')  { e.preventDefault(); go(-1); restartAuto(); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); go(1);  restartAuto(); }
+      });
+
+      const INTERVAL = 4500;
+      let timer = null;
+      function startAuto(){ if (timer) return; timer = setInterval(()=> { scrollToIndex(activeIndex() + 1); }, INTERVAL); }
+      function stopAuto(){ if (!timer) return; clearInterval(timer); timer = null; }
+      function restartAuto(){ stopAuto(); startAuto(); }
+
+      frame.addEventListener('mouseenter', stopAuto);
+      frame.addEventListener('mouseleave', startAuto);
+      frame.addEventListener('touchstart', stopAuto, {passive:true});
+      frame.addEventListener('touchend',   startAuto, {passive:true});
+      viewport.addEventListener('focusin',  stopAuto);
+      viewport.addEventListener('focusout', startAuto);
+
+      document.addEventListener('visibilitychange', ()=>{ document.hidden ? stopAuto() : startAuto(); });
+
+      updateDots();
+      startAuto();
+    })();
+  </script>
+</body>
+</html>
