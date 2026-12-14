@@ -1,0 +1,5 @@
+.research-wordcloud{margin:0;min-width:0;width:100%;max-width:470px;justify-self:center}
+.research-wordcloud picture{display:block}
+.research-wordcloud img{display:block;width:100%;height:auto}
+.research-wordcloud figcaption{display:block;padding:18px 0 0;text-align:center;font-size:.875rem;line-height:1.6;color:var(--muted,#637078)}
+@media(max-width:620px){.research-wordcloud{max-width:400px}.research-wordcloud img{aspect-ratio:460/820}}

@@ -1,0 +1,56 @@
+/* Conference catalog and individual programs. */
+.ynnu-events-page .conference-year{display:grid;grid-template-columns:90px minmax(0,1fr);gap:40px;padding:38px 0;border-bottom:1px solid var(--line);scroll-margin-top:110px}
+.ynnu-events-page .conference-year>h2{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1.2;margin:0}
+.ynnu-events-page .conference-year-events{min-width:0}
+.ynnu-events-page .event-entry{scroll-margin-top:110px;padding:0 0 30px}
+.ynnu-events-page .event-entry:last-child{padding-bottom:0}
+.ynnu-events-page .event-entry>:last-child{margin-bottom:0}
+.ynnu-events-page .event-entry+.event-entry{border-top:1px solid var(--line);padding-top:30px}
+.ynnu-events-page .event-entry>h3{font-family:var(--serif);font-weight:400;font-size:1.625rem;line-height:1.4;margin:0 0 10px;overflow-wrap:break-word}
+.ynnu-events-page .event-entry>h3 a:hover{color:var(--blue);text-decoration:none}
+:is(.ynnu-events-page,.conference-detail) .event-date{color:var(--blue);font-size:.9375rem;letter-spacing:.03em;margin:0 0 12px}
+:is(.ynnu-events-page,.conference-detail) .event-title-zh{color:var(--ink);font-size:1.0625rem;line-height:1.8;margin:0 0 12px}
+:is(.ynnu-events-page,.conference-detail) .event-venue{color:var(--muted);font-size:1rem;line-height:1.8;max-width:900px}
+:is(.ynnu-events-page,.conference-detail) .event-speakers{color:var(--muted);font-size:.9375rem;line-height:1.9;margin:12px 0}
+.conference-detail .event-speakers strong{font-weight:500;color:var(--ink);margin-right:.5em}
+.interior-page[class*="conference-"] .page-intro h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.18;letter-spacing:-.025em;max-width:1050px;overflow-wrap:break-word}
+.interior-page[class*="conference-"] .breadcrumb{flex-wrap:wrap;row-gap:6px;min-width:0}
+.interior-page[class*="conference-"] .breadcrumb [aria-current="page"]{min-width:0;overflow-wrap:anywhere}
+.conference-detail,.conference-detail .conference-program,.conference-detail .event-detail-content{min-width:0;max-width:100%}
+.conference-detail .conference-overview{padding-bottom:26px}
+.conference-detail .conference-overview>p:first-child{margin-top:0}
+.conference-detail .conference-overview>p:last-child{margin-bottom:0}
+.conference-detail .event-detail-content{line-height:1.85;overflow-wrap:break-word}
+.conference-detail .event-detail-content p,.conference-detail .event-detail-content li{font-size:1rem;line-height:1.9}
+.conference-detail .event-detail-content h3{font-family:var(--serif);font-weight:400;font-size:1.65rem;line-height:1.4;margin:30px 0 18px}
+.conference-detail .event-detail-content h4{font-family:var(--serif);font-weight:400;font-size:1.35rem;line-height:1.5;margin:0 0 14px;overflow-wrap:break-word}
+.conference-detail .event-detail-content h5,.conference-detail .event-detail-content h6{font-family:var(--sans);font-size:1rem;line-height:1.65;margin:22px 0 12px}
+.conference-detail .event-detail-content a{color:var(--blue);text-decoration:none}
+.conference-detail .event-subsection{padding:0;margin:0}
+.conference-detail .event-session{border-top:1px solid var(--line);padding:26px 0}
+.conference-detail .event-session .session-speaker{margin:0 0 12px;font-weight:500;color:var(--ink)}
+.conference-detail .event-session>div+div,.conference-detail .event-session>header+div{margin-top:18px}
+.conference-detail .event-reference-list{border-top:1px solid var(--line);padding:20px 0;margin-top:20px}
+.conference-detail .event-photo{max-width:900px;margin:28px auto}
+.conference-detail .event-photo img{width:100%;height:auto;border:1px solid var(--line)}
+.conference-detail .event-photo figcaption{font-size:.875rem}
+.conference-detail .event-table-scroll{width:100%;min-width:0;max-width:100%;overflow-x:auto;margin:22px 0;border:1px solid var(--line)}
+.conference-detail .event-table-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.conference-detail .event-schedule{border-collapse:collapse;width:100%;min-width:720px;font-size:1rem;line-height:1.7}
+.conference-detail .event-schedule:has(th:nth-child(11)){min-width:1100px}
+.conference-detail .event-schedule caption{text-align:left;padding:14px;font-size:.875rem;color:var(--muted)}
+.conference-detail .event-schedule th,.conference-detail .event-schedule td{border:1px solid var(--line);padding:12px 15px;vertical-align:top;text-align:left}
+.conference-detail .event-schedule th{font-weight:600;background:var(--light)}
+.conference-detail .event-schedule td>span{display:block}
+.conference-detail .event-equation{max-width:100%;overflow-x:auto;white-space:nowrap;padding:14px 0;font-family:var(--serif);font-size:1.125rem}
+.conference-detail .event-equation>span+span{margin-left:1.25em}
+@media(max-width:620px){
+ .ynnu-events-page .conference-year{grid-template-columns:minmax(0,1fr);gap:24px;padding:30px 0}
+ .ynnu-events-page .conference-year>h2{font-size:1.75rem}
+ .ynnu-events-page .event-entry>h3{font-size:1.4rem}
+ :is(.ynnu-events-page,.conference-detail) .event-title-zh{font-size:1rem}
+ .conference-detail .event-detail-content h3{font-size:1.45rem}
+ .conference-detail .event-detail-content h4{font-size:1.2rem}
+ .conference-detail .event-session{padding:22px 0}
+ .conference-detail .event-schedule th,.conference-detail .event-schedule td{padding:10px 12px}
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /yzpweb-old/
+
+Sitemap: https://www.yzpmath.com/sitemap.xml

@@ -1,57 +1,66 @@
-// ===== 导航：切换 section + 更新 URL + 处理回退 =====
-$(function () {
-  function activateFromHash() {
-    var hash = location.hash && $(location.hash).length ? location.hash : '#about';
-    $('section').removeClass('active');
-    $(hash).addClass('active');
-    $('.sidebar li').removeClass('selected');
-    $('.navlink[href="' + hash + '"] li').addClass('selected');
-  }
-
-  $('.navlink').on('click', function (e) {
-    // 兼容 href=" " 的 About，默认跳转 #about
-    var hash = (this.hash && this.hash.trim()) ? this.hash.trim() : '#about';
-    if (hash.charAt(0) !== '#') return; // 外链不拦截
-    e.preventDefault();
-
-    $('section').removeClass('active');
-    $(hash).addClass('active');
-
-    $('.sidebar li').removeClass('selected');
-    $(this).children('li').addClass('selected');
-
-    // 更新地址栏（支持刷新/分享）
-    history.pushState(null, '', hash);
-  });
-
-  // 初次加载 & 浏览器回退/前进
-  activateFromHash();
-  window.addEventListener('popstate', activateFromHash);
-});
-
-
-// ===== 时间区间格式化：start + duration → "Oct 20, 2025 · 16:00–17:30" =====
-function fmtRange(startISO, durationMin, opts) {
-  opts = opts || {};
-  var tz = opts.timeZone;            // 例如 'Asia/Shanghai'（固定北京时间）
-  var showWeekday = !!opts.showWeekday;
-  var tzLabel = opts.tzLabel || '';  // 例如 'UTC+08:00' 或 'Beijing Time'
-
-  var start = new Date(startISO);
-  var dur = Number.isFinite(durationMin) ? durationMin : 90; // 默认 90 分钟
-  var end = new Date(start.getTime() + dur * 60000);
-
-  var dateFmt = new Intl.DateTimeFormat(undefined, {
-    year: 'numeric', month: 'short', day: 'numeric',
-    weekday: showWeekday ? 'short' : undefined,
-    timeZone: tz
-  });
-  var timeFmt = new Intl.DateTimeFormat(undefined, {
-    hour: '2-digit', minute: '2-digit',
-    timeZone: tz
-  });
-
-  var out = dateFmt.format(start) + ' · ' + timeFmt.format(start) + '–' + timeFmt.format(end);
-  if (tzLabel) out += ' (' + tzLabel + ')';
-  return out;
+// Support bookmarks to sections of the original single-page site.
+if (document.querySelector('.hero') && location.hash) {
+  const legacyPages = new Map([
+    ['#about', 'about.html'],
+    ['#research', 'research.html'],
+    ['#activities', 'academic-life.html'],
+    ['#teaching', 'teaching.html'],
+    ['#apde-seminar', 'pde-seminar.html'],
+    ['#next-talk', 'pde-seminar.html'],
+    ['#past-talks', 'pde-seminar.html#seminar-2026']
+  ]);
+  const destination = legacyPages.get(location.hash);
+  if (destination) location.replace(destination);
 }
+
+const menuButton = document.querySelector('.menu-toggle');
+const navigation = document.querySelector('#navigation');
+function closeMenu() {
+  navigation.classList.remove('open');
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.querySelector('span').textContent = '＋';
+}
+menuButton.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') !== 'true';
+  menuButton.setAttribute('aria-expanded', String(open));
+  navigation.classList.toggle('open', open);
+  menuButton.querySelector('span').textContent = open ? '−' : '＋';
+});
+document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && navigation.classList.contains('open')) {
+    closeMenu();
+    menuButton.focus();
+  }
+});
+const filters = [...document.querySelectorAll('.filter')];
+const papers = [...document.querySelectorAll('.paper')];
+const search = document.querySelector('#publication-search');
+let selectedType = 'all';
+function filterPublications() {
+  const terms = (search?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count = 0;
+  papers.forEach(paper => {
+    const matchesType = selectedType === 'all' || paper.dataset.type === selectedType;
+    const text = (paper.textContent + ' ' + (paper.dataset.search || '')).toLowerCase();
+    paper.hidden = !matchesType || !terms.every(term => text.includes(term));
+    if (!paper.hidden) count++;
+  });
+  document.querySelectorAll('.publication-group').forEach(group => {
+    group.hidden = ![...group.querySelectorAll('.paper')].some(paper => !paper.hidden);
+  });
+  const status = document.querySelector('#filter-status');
+  if (status) status.textContent = `Showing ${count} ${count === 1 ? 'paper' : 'papers'}.`;
+  const empty = document.querySelector('#no-publications');
+  if (empty) empty.hidden = count !== 0;
+}
+filters.forEach(button => button.addEventListener('click', () => {
+  selectedType = button.dataset.filter;
+  filters.forEach(other => {
+    const active = other === button;
+    other.classList.toggle('active', active);
+    other.setAttribute('aria-pressed', String(active));
+  });
+  filterPublications();
+}));
+search?.addEventListener('input', filterPublications);

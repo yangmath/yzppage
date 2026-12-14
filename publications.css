@@ -1,0 +1,10 @@
+/* Catalogue numbering stays fixed when articles are filtered or searched. */
+.publications-page .paper{grid-template-columns:48px minmax(0,1fr) 144px}
+.publications-page .paper-number{font-family:var(--serif);font-size:1.25rem;line-height:1.6;color:var(--blue)}
+.publications-page .paper-math{white-space:nowrap}
+.publications-page .paper-math sup{font-size:.72em;line-height:0;vertical-align:super}
+.publications-page .paper-journal strong{font-weight:700;color:var(--ink)}
+.publications-page .book-list{padding-left:1.6rem}
+.publications-page .book-list li{padding-left:.3rem}
+@media(max-width:850px){.publications-page .paper{grid-template-columns:36px minmax(0,1fr) 84px}}
+@media(max-width:620px){.publications-page .paper{grid-template-columns:30px minmax(0,1fr);column-gap:12px}.publications-page .paper-meta{grid-column:1;grid-row:1}.publications-page .paper-content{grid-column:2;grid-row:1}.publications-page .paper-actions{grid-column:2}.publications-page .paper-number{font-size:1.125rem;line-height:1.6}}

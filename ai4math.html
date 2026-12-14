@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>AI4Math | Zhipeng Yang</title>
+  <meta name="description" content="Zhipeng Yang on understanding AI-assisted proofs, with links to research announcements, formal proofs, and tools for learning Lean.">
+  <link rel="canonical" href="https://www.yzpmath.com/ai4math.html">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/zy-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="assets/zy.svg">
+  <link rel="apple-touch-icon" href="assets/zy-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zhipeng Yang">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.yzpmath.com/ai4math.html">
+  <meta property="og:title" content="AI4Math | Zhipeng Yang">
+  <meta property="og:description" content="Zhipeng Yang on understanding AI-assisted proofs, with links to research announcements, formal proofs, and tools for learning Lean.">
+  <meta property="og:image" content="https://www.yzpmath.com/assets/zhipeng-yang.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Zhipeng Yang, Department of Mathematics, Yunnan Normal University">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI4Math | Zhipeng Yang">
+  <meta name="twitter:description" content="Zhipeng Yang on understanding AI-assisted proofs, with links to research announcements, formal proofs, and tools for learning Lean.">
+  <meta name="twitter:image" content="https://www.yzpmath.com/assets/zhipeng-yang.png">
+  <meta name="twitter:image:alt" content="Zhipeng Yang, Department of Mathematics, Yunnan Normal University">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+<link rel="stylesheet" href="ai4math.css"></head><body class="interior-page ai4math-page">
+      <a class="skip" href="#main">Skip to content</a><header class="site-header"><div class="header-inner">
+      <a class="wordmark" href="index.html" aria-label="Zhipeng Yang homepage">Z. Yang<span class="wordmark-dot">.</span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span aria-hidden="true">＋</span></button>
+      <nav id="navigation" aria-label="Main navigation"><a class="nav-link" href="about.html">About</a><a class="nav-link" href="research.html">Research</a><a class="nav-link" href="publications.html">Publications</a><a class="nav-link" href="teaching.html">Teaching</a><a class="nav-link" href="academic-life.html">Academic life</a><a class="nav-link active" href="ai4math.html" aria-current="page">AI4Math</a><a class="nav-link" href="contact.html">Contact</a></nav></div></header>
+      <main id="main" class="wrap interior-main">
+      <div class="page-intro"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">AI4Math</span></nav>
+      <h1>AI4Math</h1><p>Proof, understanding, and formal verification.</p></div><nav class="section-jumps ai-section-jumps" aria-label="On this page">
+  <a href="#ai-perspective">My perspective</a>
+  <a href="#resources">News &amp; tools</a>
+</nav>
+
+<section class="content-section ai-perspective" id="ai-perspective" aria-labelledby="ai-perspective-title">
+  <div class="ai-section-heading">
+    <h2 id="ai-perspective-title">AI in mathematical research</h2>
+  </div>
+  <div class="ai-perspective-copy">
+    <p>I welcome the growing role of AI in mathematical research, including its ability to generate proofs that can be formally checked in systems such as Lean. To me, mathematics is the exploration of a vast world that exists independently of us, and any method that helps us understand more of it is worth taking seriously. I do not think that AI's success on long-standing conjectures signals the end of mathematics. Answering questions that have resisted us for decades does not exhaust the subject. New problems keep emerging, and I see no reason to expect the territory ahead to be any smaller than what we have already explored. AI can help us go further into it.</p>
+    <p>That said, AI should remain a tool guided by our curiosity and judgment. We should use it to develop proofs that we can understand, examine, and explain to others. Formal verification can establish that a proof is correct, but what I value in mathematics is understanding the ideas and techniques behind it. A growing collection of impressive results that no one understands would not, on its own, achieve this.</p>
+    <p>In my own experience, different people can get very different results from the same AI tool. This makes me curious about how mathematical expertise relates to using AI well, and about the mathematical foundations of current AI systems and how they might be developed further.</p>
+    <p id="open-problems">Several questions from my own research remain unsolved despite repeated attempts with AI. I plan to list them below as open problems, with background and related work, and I would be glad to hear from anyone who wants to explore them.</p>
+  </div>
+</section>
+
+<section class="content-section ai-resources" id="resources" aria-labelledby="ai-resources-title">
+  <div class="ai-section-heading">
+    <h2 id="ai-resources-title">AI news &amp; tools</h2>
+  </div>
+
+  <div class="ai-resource-columns">
+    <div class="ai-news">
+      <h3>Selected milestones</h3>
+      <p class="section-note">Updated <time datetime="2026-12-11">Dec 11, 2026</time></p>
+      <article class="ai-news-item">
+        <time datetime="2026-11-20">Nov 20, 2026</time>
+        <h4><a href="https://alpo.ge/remark.pdf">Riemann hypothesis: proof announcement and Lean checks</a></h4>
+        <p>Levent Alpöge announced a proof with Claude of the Riemann hypothesis and its generalization to Dirichlet L-functions. Michael Rubinstein subsequently reported independent kernel checks of the released Lean proofs; explanatory accounts remain in development.</p>
+        <a class="ai-source-link" href="https://alpo.ge/remark.pdf">Author’s announcement</a> <span aria-hidden="true">·</span> <a class="ai-source-link" href="https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/">Verification and exposition</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2026-10-26">Oct 26, 2026</time>
+        <h4><a href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">Local smoothing: AI-generated proof materials released</a></h4>
+        <p>OpenAI released a manuscript and Lean formalization reporting a proof of local smoothing in every dimension, with consequences for Kakeya and restriction problems. The materials are available for mathematical examination and further explanation.</p>
+        <a class="ai-source-link" href="https://openai.com/index/building-scientific-understanding-with-academic-communities/">Read the announcement</a> <span aria-hidden="true">·</span> <a class="ai-source-link" href="https://github.com/openai/math/blob/main/lean/docs/079.md">Lean formalization</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2026-10-08">Oct 8, 2026</time>
+        <h4><a href="https://www.science.org/doi/10.1126/science.aej2213">AlphaProof Nexus tackles open research problems</a></h4>
+        <p>A study in Science reports that AlphaProof Nexus combined language-model proof generation with Lean verification to resolve nine of 353 open Erdős problems and prove 44 of 492 OEIS conjectures. These are research problems beyond competition benchmarks.</p>
+        <a class="ai-source-link" href="https://www.science.org/doi/10.1126/science.aej2213">Read the paper</a> <span aria-hidden="true">·</span> <a class="ai-source-link" href="https://arxiv.org/abs/2605.22763">Open preprint</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2026-09-08">Sep 8, 2026</time>
+        <h4><a href="https://openai.com/index/navier-stokes-solution/">Navier–Stokes: a proof announcement for forced flow</a></h4>
+        <p>OpenAI reported finite-time singularity for three-dimensional incompressible Navier–Stokes flow with smooth external forcing. The release provides an analytical manuscript and a Lean formalization, addressing the forced breakdown alternatives in the Millennium problem formulation.</p>
+        <a class="ai-source-link" href="https://openai.com/index/navier-stokes-solution/">Read the announcement and proof</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2026-09-04">Sep 4, 2026</time>
+        <h4><a href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">Fermat’s Last Theorem formalized in Lean</a></h4>
+        <p>Anthropic released a complete Lean formalization of Fermat’s Last Theorem, produced by Claude agents working largely autonomously over 11 days. The achievement concerns computer verification of an established theorem.</p>
+        <a class="ai-source-link" href="https://www.anthropic.com/research/formalizing-fermats-last-theorem">Read the official report</a> <span aria-hidden="true">·</span> <a class="ai-source-link" href="https://github.com/anthropics/fermats-last-theorem">Lean proof repository</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2026-05-20">May 20, 2026</time>
+        <h4><a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/">AI-generated counterexamples to the unit-distance conjecture</a></h4>
+        <p>OpenAI reported an infinite family of planar configurations giving a polynomial improvement over the conjectured near-linear number of unit distances. The release includes the proof and commentary by external mathematicians who checked the argument.</p>
+        <a class="ai-source-link" href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/">Read the report and proof</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2025-07-21">Jul 21, 2025</time>
+        <h4><a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Gemini Deep Think reaches IMO gold-medal standard</a></h4>
+        <p>Google DeepMind reported that an advanced system solved five of six problems, scoring 35/42. Its natural-language solutions received official IMO grading at gold-medal standard.</p>
+        <a class="ai-source-link" href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Read the official report</a>
+      </article>
+      <article class="ai-news-item">
+        <time datetime="2024-07-25">Jul 25, 2024</time>
+        <h4><a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/">AlphaProof and AlphaGeometry 2 reach IMO silver-medal standard</a></h4>
+        <p>The combined systems solved four of six problems, scoring 28/42. The experiment used manually formalized statements, and some solutions required up to three days.</p>
+        <a class="ai-source-link" href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/">Read the official report</a>
+      </article>
+    </div>
+
+    <div class="ai-tools">
+      <h3>Tools &amp; learning resources</h3>
+      <ul class="ai-tool-list">
+        <li>
+          <span class="ai-tool-category">Formal verification</span>
+          <h4><a href="https://lean-lang.org/learn/">Learn Lean</a></h4>
+          <p>Introductions and interactive resources for expressing mathematics precisely and checking formal proofs with Lean.</p>
+        </li>
+        <li>
+          <span class="ai-tool-category">Mathematical library</span>
+          <h4><a href="https://leanprover-community.github.io/">Mathlib</a></h4>
+          <p>A community library of mathematics formalized in Lean, with documentation and contribution guides.</p>
+        </li>
+        <li>
+          <span class="ai-tool-category">AI proof assistance</span>
+          <h4><a href="https://github.com/lean-dojo/LeanCopilot">Lean Copilot</a></h4>
+          <p>Language models integrated into Lean for tactic suggestions, proof search, and retrieval of useful premises.</p>
+        </li>
+        <li>
+          <span class="ai-tool-category">Research code</span>
+          <h4><a href="https://github.com/google-deepmind/alphageometry">AlphaGeometry</a></h4>
+          <p>Code and benchmarks for reproducing the DDAR and AlphaGeometry geometry theorem provers.</p>
+        </li>
+        <li>
+          <span class="ai-tool-category">Formalized conjectures</span>
+          <h4><a href="https://github.com/google-deepmind/formal-conjectures">Formal Conjectures</a></h4>
+          <p>A collection of conjecture statements in Lean for research on theorem proving and mathematical formalization.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main><footer class="wrap"><a class="wordmark" href="index.html">Z. Yang<span class="wordmark-dot">.</span></a><p>Mathematics · Yunnan Normal University</p><a href="contact.html" class="back-top">Contact</a></footer></body></html>
