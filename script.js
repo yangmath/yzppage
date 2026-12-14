@@ -33,34 +33,79 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-const filters = [...document.querySelectorAll('.filter')];
-const papers = [...document.querySelectorAll('.paper')];
-const search = document.querySelector('#publication-search');
-let selectedType = 'all';
-function filterPublications() {
-  const terms = (search?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let count = 0;
-  papers.forEach(paper => {
-    const matchesType = selectedType === 'all' || paper.dataset.type === selectedType;
-    const text = (paper.textContent + ' ' + (paper.dataset.search || '')).toLowerCase();
-    paper.hidden = !matchesType || !terms.every(term => text.includes(term));
-    if (!paper.hidden) count++;
-  });
-  document.querySelectorAll('.publication-group').forEach(group => {
-    group.hidden = ![...group.querySelectorAll('.paper')].some(paper => !paper.hidden);
-  });
+
+// 论文总表在 publications.html 中维护。所属栏目决定分类，列表顺序决定编号。
+function initPublications() {
+  const search = document.querySelector('#publication-search');
+  if (!search) return;
+
+  const groups = [...document.querySelectorAll('.publication-group')];
+  const filters = [...document.querySelectorAll('.filter')];
   const status = document.querySelector('#filter-status');
-  if (status) status.textContent = `Showing ${count} ${count === 1 ? 'paper' : 'papers'}.`;
   const empty = document.querySelector('#no-publications');
-  if (empty) empty.hidden = count !== 0;
-}
-filters.forEach(button => button.addEventListener('click', () => {
-  selectedType = button.dataset.filter;
-  filters.forEach(other => {
-    const active = other === button;
-    other.classList.toggle('active', active);
-    other.setAttribute('aria-pressed', String(active));
-  });
+  const totals = { all: 0 };
+  const glyphs = { '2': '²', N: 'ᴺ', p: 'ᵖ' };
+  let selectedType = 'all';
+
+  // 只在打开页面时编号一次，搜索和筛选时保留原编号。
+  for (const group of groups) {
+    const type = group.dataset.type;
+    const label = type === 'published' ? 'Published paper' : 'Preprint';
+    const papers = group.querySelectorAll('.paper');
+    totals[type] = papers.length;
+    totals.all += papers.length;
+
+    papers.forEach((paper, index) => {
+      const number = paper.querySelector('.paper-number');
+      if (number) {
+        number.textContent = `${index + 1}.`;
+        number.setAttribute('aria-label', `${label} ${index + 1}`);
+      }
+
+      // 下载按钮的无障碍名称跟随标题，修改文章题目时只写一次。
+      const heading = paper.querySelector('h3')?.cloneNode(true);
+      if (!heading) return;
+      heading.querySelectorAll('sup').forEach(sup => {
+        sup.textContent = glyphs[sup.textContent] || '^' + sup.textContent;
+      });
+      const title = heading.textContent.trim();
+      paper.querySelectorAll('.paper-link').forEach(link => {
+        link.setAttribute('aria-label', `${link.textContent.trim()}: ${title}`);
+      });
+    });
+  }
+
+  function filterPublications() {
+    const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const group of groups) {
+      const matchesType = selectedType === 'all' || group.dataset.type === selectedType;
+      let visible = 0;
+      group.querySelectorAll('.paper').forEach(paper => {
+        const text = (paper.textContent + ' ' + (paper.dataset.search || '')).toLowerCase();
+        paper.hidden = !matchesType || !terms.every(term => text.includes(term));
+        if (!paper.hidden) visible++;
+      });
+      group.hidden = visible === 0;
+      count += visible;
+    }
+    status.textContent = `Showing ${count} ${count === 1 ? 'paper' : 'papers'}.`;
+    empty.hidden = count !== 0;
+  }
+
+  for (const button of filters) {
+    button.querySelector('span').textContent = totals[button.dataset.filter];
+    button.addEventListener('click', () => {
+      selectedType = button.dataset.filter;
+      for (const other of filters) {
+        other.classList.toggle('active', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      filterPublications();
+    });
+  }
+  search.addEventListener('input', filterPublications);
   filterPublications();
-}));
-search?.addEventListener('input', filterPublications);
+}
+
+initPublications();

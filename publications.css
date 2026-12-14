@@ -8,3 +8,8 @@
 .publications-page .book-list li{padding-left:.3rem}
 @media(max-width:850px){.publications-page .paper{grid-template-columns:36px minmax(0,1fr) 84px}}
 @media(max-width:620px){.publications-page .paper{grid-template-columns:30px minmax(0,1fr);column-gap:12px}.publications-page .paper-meta{grid-column:1;grid-row:1}.publications-page .paper-content{grid-column:2;grid-row:1}.publications-page .paper-actions{grid-column:2}.publications-page .paper-number{font-size:1.125rem;line-height:1.6}}
+
+/* 禁用 JavaScript 时，仍按每个栏目中的原始顺序显示论文编号。 */
+.publication-group .paper-list { counter-reset: paper; }
+.publication-group .paper { counter-increment: paper; }
+.publication-group .paper-number:empty::before { content: counter(paper) "."; }
