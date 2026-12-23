@@ -83,8 +83,10 @@
 | Improved Sobolev Inequalities on the Quaternionic Sphere | [arXiv 2603.28469](https://arxiv.org/pdf/2603.28469) |
 | Sharp Fujita Criteria for Semilinear Heat Equations on Metric Graphs | [arXiv 2612.08928](https://arxiv.org/pdf/2612.08928) |
 | Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions | [arXiv 2603.28451](https://arxiv.org/pdf/2603.28451) |
+| Sharp Lᵖ estimates for the wave equation on the free two-step group N₃,₂ | [arXiv 2612.34772](https://arxiv.org/pdf/2612.34772) |
 | Sharp stability for mixed bubbles on hyperbolic space | [arXiv 2610.15920](https://arxiv.org/pdf/2610.15920) |
 | Higher-Order Heat Estimates and Semilinear Heat Equations on the Noncommutative Torus | [arXiv 2605.25513](https://arxiv.org/pdf/2605.25513) |
+| Sharp spectral multiplier thresholds on two-step stratified Lie groups | [arXiv 2612.37612](https://arxiv.org/pdf/2612.37612) |
 | Extremals and stability for the Folland-Stein inequality on H-type groups | [arXiv 2609.30531](https://arxiv.org/pdf/2609.30531) |
 | Local uniqueness of multi-peak positive solutions to a class of fractional Kirchhoff equations | [arXiv 2203.07468](https://arxiv.org/pdf/2203.07468) |
 | Bound states of nonlinear Dirac equations on periodic quantum graphs | [arXiv 2505.02036](https://arxiv.org/pdf/2505.02036) |

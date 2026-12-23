@@ -83,8 +83,10 @@
 | Improved Sobolev Inequalities on the Quaternionic Sphere | `quaternionic-sphere-sobolev.png` |
 | Sharp Fujita Criteria for Semilinear Heat Equations on Metric Graphs | `metric-graphs-sharp-fujita-criteria.png` |
 | Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions | `fractional-sobolev-isometric-group-actions.png` |
+| Sharp Lᵖ estimates for the wave equation on the free two-step group N₃,₂ | `wave-equation-free-two-step-group-n32.png` |
 | Sharp stability for mixed bubbles on hyperbolic space | `hyperbolic-mixed-bubbles-sharp-stability.png` |
 | Higher-Order Heat Estimates and Semilinear Heat Equations on the Noncommutative Torus | `noncommutative-torus-higher-order-heat.png` |
+| Sharp spectral multiplier thresholds on two-step stratified Lie groups | `two-step-stratified-lie-groups-spectral-multiplier-thresholds.png` |
 | Extremals and stability for the Folland-Stein inequality on H-type groups | `h-type-folland-stein-extremals-stability.png` |
 | Local uniqueness of multi-peak positive solutions to a class of fractional Kirchhoff equations | `fractional-kirchhoff-multipeak-local-uniqueness.png` |
 | Bound states of nonlinear Dirac equations on periodic quantum graphs | `periodic-quantum-graphs-dirac-bound-states.png` |
