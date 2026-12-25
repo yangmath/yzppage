@@ -11,6 +11,7 @@
 
 | 论文题名 | 文件名或外部链接 |
 | --- | --- |
+| Improved Sobolev Inequalities on Compact Quaternionic Contact Manifolds | [arXiv 2603.28469](https://arxiv.org/pdf/2603.28469) |
 | Spectral properties and bound states of the Dirac equation on periodic quantum graphs | [arXiv 2601.22603](https://arxiv.org/pdf/2601.22603) |
 | Existence and concentration of multiple solutions for the fractional logarithmic Schrödinger-Poisson system via the penalization method | `fractional-logarithmic-schrodinger-poisson.pdf` |
 | Infinitely many sign-changing solutions for the nonlinear fractional Schrödinger-Poisson system | `sign-changing-fractional-schrodinger-poisson.pdf` |
@@ -80,7 +81,6 @@
 | Existence and Concentration of Multiple Positive Solutions for a Logarithmic Fractional Schrödinger–Poisson System | [arXiv 2604.04148](https://arxiv.org/pdf/2604.04148) |
 | Topological Effects on Bubbling in the Critical Dirichlet Problem on Hyperbolic Domains: 3 ≤ N ≤ 5 | [arXiv 2608.19356](https://arxiv.org/pdf/2608.19356) |
 | Fractional Sobolev-type embedding on CR sphere and Heisenberg group | [arXiv 2604.18102](https://arxiv.org/pdf/2604.18102) |
-| Improved Sobolev Inequalities on the Quaternionic Sphere | [arXiv 2603.28469](https://arxiv.org/pdf/2603.28469) |
 | Sharp Fujita Criteria for Semilinear Heat Equations on Metric Graphs | [arXiv 2612.08928](https://arxiv.org/pdf/2612.08928) |
 | Improved Fractional Sobolev Embeddings on Closed Riemannian Manifolds under Isometric Group Actions | [arXiv 2603.28451](https://arxiv.org/pdf/2603.28451) |
 | Sharp Lᵖ estimates for the wave equation on the free two-step group N₃,₂ | [arXiv 2612.34772](https://arxiv.org/pdf/2612.34772) |
