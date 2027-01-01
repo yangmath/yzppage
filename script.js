@@ -75,6 +75,13 @@ function initPublications() {
     });
   }
 
+  // Keep the search index independent of the MathJax output and the disclosure label.
+  const searchText = new Map();
+  for (const paper of document.querySelectorAll('.publication-group .paper')) {
+    const text = paper.textContent.replace(paper.querySelector('.paper-abstract')?.textContent || '', '');
+    searchText.set(paper, (text + ' ' + (paper.dataset.search || '')).toLowerCase());
+  }
+
   function filterPublications() {
     const terms = search.value.toLowerCase().split(/\s+/).filter(Boolean);
     let count = 0;
@@ -82,7 +89,7 @@ function initPublications() {
       const matchesType = selectedType === 'all' || group.dataset.type === selectedType;
       let visible = 0;
       group.querySelectorAll('.paper').forEach(paper => {
-        const text = (paper.textContent + ' ' + (paper.dataset.search || '')).toLowerCase();
+        const text = searchText.get(paper);
         paper.hidden = !matchesType || !terms.every(term => text.includes(term));
         if (!paper.hidden) visible++;
       });
@@ -106,6 +113,51 @@ function initPublications() {
   }
   search.addEventListener('input', filterPublications);
   filterPublications();
+
+  // A link to a particular paper opens its abstract. Ordinary visits keep it folded.
+  function revealAbstract() {
+    const paper = document.getElementById(location.hash.slice(1));
+    const summary = paper?.matches('.paper') && paper.querySelector('.paper-abstract');
+    if (summary) summary.open = true;
+  }
+  revealAbstract();
+  window.addEventListener('hashchange', revealAbstract);
 }
 
 initPublications();
+
+// 全站共用。正文可直接写 \(…\)、$…$、\[…] 或 $$…$$，无公式时不下载排版引擎。
+function initMathJax() {
+  const formulas = document.querySelectorAll('[data-tex]');
+  if (!formulas.length && !/\\\(|\\\[|\\begin\{|\$[^$]*\$/.test(document.body.textContent)) return;
+
+  const base = 'assets/mathjax-4.1.3/';
+  window.MathJax = {
+    loader: {
+      load: ['a11y/assistive-mml'],
+      paths: { mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4.1.3' },
+      source: { 'a11y/assistive-mml': new URL(base + 'a11y/assistive-mml.js', document.baseURI).href }
+    },
+    tex: {
+      inlineMath: { '[+]': [['$', '$']] },
+      tags: 'ams'
+    },
+    output: { displayOverflow: 'scroll' },
+    options: {
+      menuOptions: { settings: { enrich: false, speech: false, braille: false, assistiveMml: true } }
+    },
+    startup: {
+      pageReady() {
+        // Keep each inline fallback legible while the local renderer loads.
+        for (const node of formulas) node.textContent = '\\(' + node.dataset.tex + '\\)';
+        return MathJax.startup.defaultPageReady();
+      }
+    }
+  };
+  const script = document.createElement('script');
+  script.id = 'MathJax-script';
+  script.src = base + 'tex-svg.js';
+  document.head.append(script);
+}
+
+initMathJax();

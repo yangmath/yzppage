@@ -13,3 +13,40 @@
 .publication-group .paper-list { counter-reset: paper; }
 .publication-group .paper { counter-increment: paper; }
 .publication-group .paper-number:empty::before { content: counter(paper) "."; }
+
+/* Expand in the title column, leaving the existing paper links in place. */
+.paper-abstract { margin-top: 4px; }
+.paper-abstract summary {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  width: fit-content;
+  padding: .5rem 0;
+  font-size: .9375rem;
+  line-height: 1.6;
+  color: var(--link-color);
+  cursor: pointer;
+  list-style: none;
+}
+.paper-abstract summary::-webkit-details-marker { display: none; }
+.paper-abstract summary::after {
+  content: "";
+  width: .4rem;
+  height: .4rem;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+  transform: translateY(-.1rem) rotate(45deg);
+}
+.paper-abstract[open] summary::after { transform: translateY(.1rem) rotate(225deg); }
+.paper-abstract summary:hover { color: var(--link-hover); }
+.paper-abstract summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.paper-abstract p {
+  max-width: 78ch;
+  margin: .25rem 0 0;
+  font: 1.125rem/1.7 var(--serif);
+  overflow-wrap: break-word;
+}
+.paper-abstract p + p { margin-top: .65rem; }
+@media (max-width: 620px) {
+  .paper-abstract p { font-size: 1.0625rem; line-height: 1.6; }
+}
